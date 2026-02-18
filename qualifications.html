@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qualifications | INPACT Plus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .sidebar-section-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            padding: 1rem 1rem 0.25rem;
+            font-weight: 600;
+        }
+        .qual-badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .qual-badge.ouvriers { background: #e8f4fd; color: #1a73e8; }
+        .qual-badge.pi { background: #e8f5e9; color: #2e7d32; }
+        .qual-badge.cadres { background: #fff3e0; color: #e65100; }
+        .qual-badge.employes { background: #f3e5f5; color: #7b1fa2; }
+        .ecart-bar {
+            height: 8px;
+            border-radius: 4px;
+            background: #e9ecef;
+            position: relative;
+            min-width: 80px;
+        }
+        .ecart-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-to-content">Aller au contenu principal</a>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="Menu principal">
+            <div class="sidebar-user">
+                <div class="user-avatar" aria-hidden="true">👤</div>
+                <div class="user-info">
+                    <div class="user-name">Paul Laurent</div>
+                    <div class="user-id">ID:150001</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav" aria-label="Navigation principale">
+                <a href="index.html">
+                    <span class="icon" aria-hidden="true">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="salaries.html">
+                    <span class="icon" aria-hidden="true">👥</span>
+                    <span>Effectif</span>
+                </a>
+                <a href="qualifications.html" class="active" aria-current="page">
+                    <span class="icon" aria-hidden="true">🏷️</span>
+                    <span>Qualifications</span>
+                </a>
+                <a href="heures-couts.html">
+                    <span class="icon" aria-hidden="true">⏱️</span>
+                    <span>Heures & Coûts</span>
+                </a>
+                <a href="mouvements.html">
+                    <span class="icon" aria-hidden="true">🔄</span>
+                    <span>Mouvements</span>
+                </a>
+                <a href="absences.html">
+                    <span class="icon" aria-hidden="true">📅</span>
+                    <span>Absences</span>
+                </a>
+                <a href="productivite.html">
+                    <span class="icon" aria-hidden="true">⚡</span>
+                    <span>Productivité</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="logo">INPACT</div>
+                <div class="header-center">
+                    <select aria-label="Sélection de l'entreprise">
+                        <option>SARL Tech Solutions</option>
+                    </select>
+                </div>
+                <div class="header-right">
+                    <button type="button" class="header-icon" aria-label="Notifications">🔔</button>
+                    <button type="button" class="header-icon" aria-label="Paramètres">⚙️</button>
+                    <button type="button" class="header-icon" aria-label="Mode sombre">🌙</button>
+                </div>
+            </header>
+
+    <section class="filters">
+        <div class="filters-content">
+            <div class="filter-group">
+                <label for="etablissementFilter">Établissement</label>
+                <select id="etablissementFilter">
+                    <option value="all" selected>3 Sélectionnés</option>
+                </select>
+            </div>
+            <div id="periodPickerContainer"></div>
+        </div>
+    </section>
+
+    <main class="container" id="main-content">
+        <!-- Breadcrumb -->
+        <div style="margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--text-muted);">
+            <a href="index.html" style="color: var(--primary); text-decoration: none;">Tableau de bord</a>
+            <span style="margin: 0 0.5rem;">›</span>
+            <span>Qualification</span>
+        </div>
+
+        <div class="page-header">
+            <h1>Qualifications</h1>
+        </div>
+
+        <!-- KPIs -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+            <div class="kpi-card">
+                <div class="kpi-value">4</div>
+                <div class="kpi-label">Catégories CSP</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value">76,5%</div>
+                <div class="kpi-label">Ouvriers (39 / 51)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value">28 127 €</div>
+                <div class="kpi-label">Coût moyen / salarié</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value">553 440 €</div>
+                <div class="kpi-label">Top 10 rémunérations</div>
+            </div>
+        </div>
+
+        <!-- Graphiques 2×2 -->
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-bottom: 2rem;">
+            <!-- Répartition CSP -->
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>Répartition par CSP</h2>
+                </div>
+                <div style="height: 300px; padding: 1rem;">
+                    <canvas id="cspPieChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Coût moyen par CSP -->
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>Coût moyen annuel par CSP</h2>
+                </div>
+                <div style="height: 300px; padding: 1rem;">
+                    <canvas id="coutMoyenChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Taux horaire par CSP -->
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>Taux horaire moyen par CSP (€/h)</h2>
+                </div>
+                <div style="height: 300px; padding: 1rem;">
+                    <canvas id="tauxHoraireCSPChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Temps plein / partiel par CSP -->
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>Temps plein / partiel par CSP</h2>
+                </div>
+                <div style="height: 300px; padding: 1rem;">
+                    <canvas id="tempsChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tableau synthèse CSP enrichi : effectif + coûts + taux horaire -->
+        <div class="widget" style="margin-bottom: 2rem;">
+            <div class="widget-header">
+                <h2>Synthèse par CSP — Effectif, coûts & taux horaires</h2>
+            </div>
+            <div class="table-container">
+                <table style="font-size: 0.85rem;">
+                    <thead>
+                        <tr>
+                            <th>CSP</th>
+                            <th class="number">Effectif</th>
+                            <th class="number">% Total</th>
+                            <th class="number">CDI</th>
+                            <th class="number">CDD</th>
+                            <th class="number">Coût global</th>
+                            <th class="number">Coût moyen</th>
+                            <th class="number">Taux h. payées</th>
+                            <th class="number">Taux h. pointées</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="qual-badge cadres">Cadres</span></td>
+                            <td class="number">5</td>
+                            <td class="number">9,8%</td>
+                            <td class="number">5</td>
+                            <td class="number">0</td>
+                            <td class="number">200 300 €</td>
+                            <td class="number"><strong>40 060 €</strong></td>
+                            <td class="number">22,01 €</td>
+                            <td class="number">22,65 €</td>
+                        </tr>
+                        <tr>
+                            <td><span class="qual-badge pi">Prof. intermédiaires</span></td>
+                            <td class="number">6</td>
+                            <td class="number">11,8%</td>
+                            <td class="number">6</td>
+                            <td class="number">0</td>
+                            <td class="number">203 400 €</td>
+                            <td class="number"><strong>33 900 €</strong></td>
+                            <td class="number">18,63 €</td>
+                            <td class="number">19,52 €</td>
+                        </tr>
+                        <tr>
+                            <td><span class="qual-badge employes">Employés</span></td>
+                            <td class="number">1</td>
+                            <td class="number">2,0%</td>
+                            <td class="number">1</td>
+                            <td class="number">0</td>
+                            <td class="number">25 200 €</td>
+                            <td class="number"><strong>25 200 €</strong></td>
+                            <td class="number">13,85 €</td>
+                            <td class="number">14,22 €</td>
+                        </tr>
+                        <tr>
+                            <td><span class="qual-badge ouvriers">Ouvriers</span></td>
+                            <td class="number">39</td>
+                            <td class="number">76,5%</td>
+                            <td class="number">38</td>
+                            <td class="number">1</td>
+                            <td class="number">1 006 000 €</td>
+                            <td class="number"><strong>25 795 €</strong></td>
+                            <td class="number">14,17 €</td>
+                            <td class="number">14,82 €</td>
+                        </tr>
+                    </tbody>
+                    <tfoot style="background: var(--bg-light); font-weight: 700;">
+                        <tr>
+                            <td>TOTAL</td>
+                            <td class="number">51</td>
+                            <td class="number">100%</td>
+                            <td class="number">50</td>
+                            <td class="number">1</td>
+                            <td class="number">1 434 900 €</td>
+                            <td class="number">28 135 €</td>
+                            <td class="number">17,17 €</td>
+                            <td class="number">18,24 €</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tableau détaillé CSP × Sexe × Contrat -->
+        <div class="widget" style="margin-bottom: 2rem;">
+            <div class="widget-header">
+                <h2>Détail complet par CSP et sexe</h2>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>CSP</th>
+                            <th class="number">Femmes CDI</th>
+                            <th class="number">Hommes CDI</th>
+                            <th class="number">Femmes CDD</th>
+                            <th class="number">Hommes CDD</th>
+                            <th class="number">Total F</th>
+                            <th class="number">Total H</th>
+                            <th class="number">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="qual-badge cadres">Cadres</span></td>
+                            <td class="number">0</td>
+                            <td class="number">5</td>
+                            <td class="number">0</td>
+                            <td class="number">0</td>
+                            <td class="number">0</td>
+                            <td class="number">5</td>
+                            <td class="number"><strong>5</strong></td>
+                        </tr>
+                        <tr>
+                            <td><span class="qual-badge pi">Prof. intermédiaires</span></td>
+                            <td class="number">0</td>
+                            <td class="number">6</td>
+                            <td class="number">0</td>
+                            <td class="number">0</td>
+                            <td class="number">0</td>
+                            <td class="number">6</td>
+                            <td class="number"><strong>6</strong></td>
+                        </tr>
+                        <tr>
+                            <td><span class="qual-badge employes">Employés</span></td>
+                            <td class="number">1</td>
+                            <td class="number">0</td>
+                            <td class="number">0</td>
+                            <td class="number">0</td>
+                            <td class="number">1</td>
+                            <td class="number">0</td>
+                            <td class="number"><strong>1</strong></td>
+                        </tr>
+                        <tr>
+                            <td><span class="qual-badge ouvriers">Ouvriers</span></td>
+                            <td class="number">2</td>
+                            <td class="number">36</td>
+                            <td class="number">0</td>
+                            <td class="number">1</td>
+                            <td class="number">2</td>
+                            <td class="number">37</td>
+                            <td class="number"><strong>39</strong></td>
+                        </tr>
+                    </tbody>
+                    <tfoot style="background: var(--bg-light); font-weight: 700;">
+                        <tr>
+                            <td>TOTAL</td>
+                            <td class="number">3</td>
+                            <td class="number">47</td>
+                            <td class="number">0</td>
+                            <td class="number">1</td>
+                            <td class="number">3</td>
+                            <td class="number">48</td>
+                            <td class="number">51</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+        <!-- Écart salarial F/H par CSP -->
+        <div class="widget" style="margin-bottom: 2rem;">
+            <div class="widget-header">
+                <h2>Écart de rémunération Femmes / Hommes par CSP</h2>
+            </div>
+            <div class="table-container">
+                <table style="font-size: 0.85rem;">
+                    <thead>
+                        <tr>
+                            <th>CSP</th>
+                            <th class="number">Rém. moy. Femmes</th>
+                            <th class="number">Rém. moy. Hommes</th>
+                            <th class="number">Écart</th>
+                            <th style="min-width: 120px;">Visualisation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="qual-badge cadres">Cadres</span></td>
+                            <td class="number" style="color: var(--text-muted);">—</td>
+                            <td class="number">40 060 €</td>
+                            <td class="number" style="color: var(--text-muted);">N/A</td>
+                            <td style="color: var(--text-muted); font-size: 0.8rem;">Pas de femmes cadres</td>
+                        </tr>
+                        <tr>
+                            <td><span class="qual-badge pi">Prof. intermédiaires</span></td>
+                            <td class="number" style="color: var(--text-muted);">—</td>
+                            <td class="number">33 900 €</td>
+                            <td class="number" style="color: var(--text-muted);">N/A</td>
+                            <td style="color: var(--text-muted); font-size: 0.8rem;">Pas de femmes PI</td>
+                        </tr>
+                        <tr>
+                            <td><span class="qual-badge employes">Employés</span></td>
+                            <td class="number">25 200 €</td>
+                            <td class="number" style="color: var(--text-muted);">—</td>
+                            <td class="number" style="color: var(--text-muted);">N/A</td>
+                            <td style="color: var(--text-muted); font-size: 0.8rem;">Pas d'hommes employés</td>
+                        </tr>
+                        <tr>
+                            <td><span class="qual-badge ouvriers">Ouvriers</span></td>
+                            <td class="number">24 350 €</td>
+                            <td class="number">25 870 €</td>
+                            <td class="number"><strong style="color: #dc3545;">-5,9%</strong></td>
+                            <td>
+                                <div class="ecart-bar">
+                                    <div class="ecart-bar-fill" style="width: 94.1%; background: #e74c8b;"></div>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted); margin-top: 2px;">
+                                    <span>F: 94,1%</span>
+                                    <span>H: 100%</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="padding: 0.75rem 1.25rem; background: #fff8e1; border-top: 1px solid #ffe082; font-size: 0.8rem; color: #856404;">
+                <strong>Note index égalité :</strong> L'écart de -5,9% chez les ouvriers est le seul segment avec des effectifs mixtes. Avec seulement 2 femmes sur 39 ouvriers, l'échantillon est faible — à surveiller lors d'un recrutement.
+            </div>
+        </div>
+
+        <!-- Lien vers le détail -->
+        <div style="text-align: center; margin: 2rem 0 1rem;">
+            <a href="qualifications-detail.html" style="color: var(--primary); font-size: 0.9rem; font-weight: 500; text-decoration: none;">Voir le détail par salarié →</a>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="period-picker.js"></script>
+    <script>
+        PeriodPicker.init('periodPickerContainer', function(range) {
+            // Données statiques pour le prototype — le picker est visuel uniquement
+        });
+    </script>
+    <script>
+        // Chart 1: CSP doughnut
+        new Chart(document.getElementById('cspPieChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Ouvriers (39)', 'Prof. intermédiaires (6)', 'Cadres (5)', 'Employés (1)'],
+                datasets: [{
+                    data: [39, 6, 5, 1],
+                    backgroundColor: ['#4e9bf9', '#28a745', '#fd7e14', '#6f42c1']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'right', labels: { font: { size: 11 }, padding: 8 } },
+                    tooltip: {
+                        callbacks: {
+                            label: function(ctx) {
+                                var total = ctx.dataset.data.reduce(function(a, b) { return a + b; }, 0);
+                                return ctx.label + ' — ' + ((ctx.parsed / total) * 100).toFixed(1) + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Chart 2: Coût moyen annuel par CSP (horizontal bar)
+        new Chart(document.getElementById('coutMoyenChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Cadres', 'Prof. interm.', 'Employés', 'Ouvriers'],
+                datasets: [{
+                    label: 'Coût moyen annuel (€)',
+                    data: [40060, 33900, 25200, 25795],
+                    backgroundColor: ['#fd7e14', '#28a745', '#6f42c1', '#4e9bf9'],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(ctx) {
+                                return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(ctx.parsed.x);
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: { beginAtZero: true, grid: { color: '#f0f0f0' }, ticks: { callback: function(v) { return (v / 1000) + 'k €'; } } },
+                    y: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Chart 3: Taux horaire par CSP (barres groupées : payées vs pointées)
+        new Chart(document.getElementById('tauxHoraireCSPChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Cadres', 'Prof. interm.', 'Employés', 'Ouvriers'],
+                datasets: [
+                    { label: 'H. payées', data: [22.01, 18.63, 13.85, 14.17], backgroundColor: '#4e9bf9', borderRadius: 4 },
+                    { label: 'H. pointées', data: [22.65, 19.52, 14.22, 14.82], backgroundColor: '#1a3351', borderRadius: 4 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top', labels: { font: { size: 11 } } },
+                    tooltip: {
+                        callbacks: {
+                            label: function(ctx) { return ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(2) + ' €/h'; }
+                        }
+                    }
+                },
+                scales: {
+                    y: { beginAtZero: true, grid: { color: '#f0f0f0' }, ticks: { callback: function(v) { return v + ' €'; } } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Chart 4: Temps plein / partiel par CSP
+        new Chart(document.getElementById('tempsChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Cadres', 'Prof. interm.', 'Employés', 'Ouvriers'],
+                datasets: [
+                    { label: 'Temps plein', data: [5, 6, 1, 35], backgroundColor: '#4e9bf9', borderRadius: 4 },
+                    { label: 'Temps partiel', data: [0, 0, 0, 4], backgroundColor: '#fd7e14', borderRadius: 4 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'top', labels: { font: { size: 11 } } } },
+                scales: {
+                    y: { beginAtZero: true, grid: { color: '#f0f0f0' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+    </script>
+        </div>
+    </div>
+</body>
+</html>

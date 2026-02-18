@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mouvements | INPACT Plus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <a href="#main-content" class="skip-to-content">Aller au contenu principal</a>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="Menu principal">
+            <div class="sidebar-user">
+                <div class="user-avatar" aria-hidden="true">👤</div>
+                <div class="user-info">
+                    <div class="user-name">Paul Laurent</div>
+                    <div class="user-id">ID:150001</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav" aria-label="Navigation principale">
+                <a href="index.html">
+                    <span class="icon" aria-hidden="true">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="salaries.html">
+                    <span class="icon" aria-hidden="true">👥</span>
+                    <span>Effectif</span>
+                </a>
+                <a href="qualifications.html">
+                    <span class="icon" aria-hidden="true">🏷️</span>
+                    <span>Qualifications</span>
+                </a>
+                <a href="heures-couts.html">
+                    <span class="icon" aria-hidden="true">⏱️</span>
+                    <span>Heures & Coûts</span>
+                </a>
+                <a href="mouvements.html" class="active" aria-current="page">
+                    <span class="icon" aria-hidden="true">🔄</span>
+                    <span>Mouvements</span>
+                </a>
+                <a href="absences.html">
+                    <span class="icon" aria-hidden="true">📅</span>
+                    <span>Absences</span>
+                </a>
+                <a href="productivite.html">
+                    <span class="icon" aria-hidden="true">⚡</span>
+                    <span>Productivité</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="logo">INPACT</div>
+                <div class="header-center">
+                    <select aria-label="Sélection de l'entreprise">
+                        <option>SARL Tech Solutions</option>
+                    </select>
+                </div>
+                <div class="header-right">
+                    <button type="button" class="header-icon" aria-label="Notifications">🔔</button>
+                    <button type="button" class="header-icon" aria-label="Paramètres">⚙️</button>
+                    <button type="button" class="header-icon" aria-label="Mode sombre">🌙</button>
+                </div>
+            </header>
+
+    <section class="filters">
+        <div class="filters-content">
+            <div class="filter-group">
+                <label for="etablissementFilter">Établissement</label>
+                <select id="etablissementFilter">
+                    <option value="all" selected>3 Sélectionnés</option>
+                </select>
+            </div>
+            <div id="periodPickerContainer"></div>
+        </div>
+    </section>
+
+    <main class="container" id="main-content">
+        <!-- Breadcrumb -->
+        <div style="margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--text-muted);">
+            <a href="index.html" style="color: var(--primary); text-decoration: none;">Tableau de bord</a>
+            <span style="margin: 0 0.5rem;">›</span>
+            <span>Mouvements</span>
+        </div>
+
+        <div class="page-header">
+            <h1>Mouvements</h1>
+        </div>
+
+        <!-- ═══ SECTION 1 — INDICATEURS CLÉS ═══ -->
+        <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.25rem; margin-bottom: 2rem;">
+            <div class="kpi-card">
+                <div class="kpi-label">Entrants</div>
+                <div class="kpi-value" style="font-size: 1.8rem; color: #28a745;" id="mvEntrantsCount">—</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Sortants</div>
+                <div class="kpi-value" style="font-size: 1.8rem; color: #dc3545;" id="mvSortantsCount">—</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Solde net</div>
+                <div class="kpi-value" style="font-size: 1.8rem;" id="mvSolde">—</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Taux de turnover</div>
+                <div class="kpi-value" style="font-size: 1.8rem;" id="mvTurnover">—</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Dont démissions</div>
+                <div class="kpi-value" style="font-size: 1.8rem;" id="mvDemissions">—</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Ancienneté moy.sortants</div>
+                <div class="kpi-value" style="font-size: 1.8rem;" id="mvAnciennete">—</div>
+            </div>
+        </div>
+
+        <!-- ═══ SECTION 2 — MOTIFS & CHRONOLOGIE ═══ -->
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-bottom: 2rem;">
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>Répartition des motifs de départ</h2>
+                </div>
+                <div style="height: 280px; padding: 1rem;">
+                    <canvas id="mvMotifsPieChart"></canvas>
+                </div>
+            </div>
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>Chronologie des mouvements 2025</h2>
+                </div>
+                <div style="height: 280px; padding: 1rem;">
+                    <canvas id="mvChronoChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ SECTION 3 — STABILITÉ & ANCIENNETÉ ═══ -->
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-bottom: 2rem;">
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>Répartition des motifs de départ</h2>
+                </div>
+                <div style="height: 300px; padding: 1rem;">
+                    <canvas id="mvStabiliteChart"></canvas>
+                </div>
+            </div>
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>Chronologie des mouvements 2025</h2>
+                </div>
+                <div style="height: 300px; padding: 1rem;">
+                    <canvas id="mvAncienneteChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lien vers le détail -->
+        <div style="text-align: center; margin: 2rem 0 1rem;">
+            <a href="mouvements-detail.html" style="color: var(--primary); font-size: 0.9rem; font-weight: 500; text-decoration: none;">Voir le détail des mouvements →</a>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="period-picker.js"></script>
+    <script>
+        PeriodPicker.init('periodPickerContainer', function(range) {
+            // Données statiques pour le prototype — le picker est visuel uniquement
+        });
+    </script>
+    <script>
+        // ===== MOUVEMENTS DE PERSONNEL 2025 =====
+        (function() {
+            var entrants = bdese2025.entrants;
+            var sortants = bdese2025.sortants;
+            var solde = entrants.length - sortants.length;
+
+            // --- KPIs ---
+            document.getElementById('mvEntrantsCount').textContent = entrants.length;
+            document.getElementById('mvSortantsCount').textContent = sortants.length;
+            var soldeEl = document.getElementById('mvSolde');
+            soldeEl.textContent = (solde >= 0 ? '+' : '') + solde;
+            soldeEl.style.color = solde >= 0 ? '#28a745' : '#dc3545';
+            document.getElementById('mvTurnover').textContent = bdese2025.turnover.toFixed(1).replace('.', ',') + ' %';
+            var demissions = sortants.filter(function(s) { return s.motif === 'Démission'; }).length;
+            document.getElementById('mvDemissions').textContent = demissions;
+            document.getElementById('mvAnciennete').textContent = bdese2025.ancienneteMoyenneSortants.toFixed(1).replace('.', ',') + ' ans';
+
+            // --- Doughnut motifs de départ ---
+            var motifs = {};
+            sortants.forEach(function(s) {
+                if (!motifs[s.motif]) motifs[s.motif] = 0;
+                motifs[s.motif]++;
+            });
+            var motifLabels = Object.keys(motifs);
+            var motifData = motifLabels.map(function(m) { return motifs[m]; });
+            var motifPieColors = ['#dc3545', '#fd7e14', '#4e9bf9', '#6f42c1', '#e83e8c', '#eab308'];
+
+            new Chart(document.getElementById('mvMotifsPieChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: motifLabels,
+                    datasets: [{
+                        data: motifData,
+                        backgroundColor: motifPieColors.slice(0, motifLabels.length)
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right', labels: { font: { size: 11 }, padding: 10 } },
+                        tooltip: {
+                            callbacks: {
+                                label: function(ctx) {
+                                    var total = ctx.dataset.data.reduce(function(a, b) { return a + b; }, 0);
+                                    var pct = ((ctx.parsed / total) * 100).toFixed(0);
+                                    return ctx.label + ' : ' + ctx.parsed + ' (' + pct + '%)';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // --- Bar chart chronologie des mouvements ---
+            var embauchesParMois = new Array(12).fill(0);
+            var departsParMois = new Array(12).fill(0);
+
+            entrants.forEach(function(e) {
+                var parts = e.dateEntree.split('/');
+                var moisIdx = parseInt(parts[1], 10) - 1;
+                if (moisIdx >= 0 && moisIdx < 12) embauchesParMois[moisIdx]++;
+            });
+            sortants.forEach(function(s) {
+                var parts = s.dateSortie.split('/');
+                var moisIdx = parseInt(parts[1], 10) - 1;
+                if (moisIdx >= 0 && moisIdx < 12) departsParMois[moisIdx]++;
+            });
+
+            new Chart(document.getElementById('mvChronoChart'), {
+                type: 'bar',
+                data: {
+                    labels: bdese2025.moisLabelsShort,
+                    datasets: [
+                        {
+                            label: 'Embauches',
+                            data: embauchesParMois,
+                            backgroundColor: '#28a745',
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Départs',
+                            data: departsParMois.map(function(v) { return -v; }),
+                            backgroundColor: '#dc3545',
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { font: { size: 11 } } },
+                        tooltip: {
+                            callbacks: {
+                                label: function(ctx) {
+                                    var val = Math.abs(ctx.raw);
+                                    return ctx.dataset.label + ' : ' + val;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { stacked: true, grid: { display: false } },
+                        y: {
+                            stacked: true,
+                            grid: { color: '#f0f0f0' },
+                            ticks: {
+                                callback: function(v) { return Math.abs(v); }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // --- Doughnut stabilité des effectifs ---
+            new Chart(document.getElementById('mvStabiliteChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Permanents (46)', 'Entrés en 2025 (5)', 'Sortis en 2025 (4)'],
+                    datasets: [{
+                        data: [46, 5, 4],
+                        backgroundColor: ['#4e9bf9', '#28a745', '#dc3545'],
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right', labels: { font: { size: 11 }, padding: 10 } },
+                        tooltip: {
+                            callbacks: {
+                                label: function(ctx) {
+                                    var total = ctx.dataset.data.reduce(function(a, b) { return a + b; }, 0);
+                                    return ctx.label + ' — ' + ((ctx.parsed / total) * 100).toFixed(1) + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // --- Doughnut ancienneté des effectifs ---
+            new Chart(document.getElementById('mvAncienneteChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['< 5 ans (11)', '5-9 ans (5)', '10-14 ans (1)', '15-19 ans (4)', '20+ ans (30)'],
+                    datasets: [{
+                        data: [
+                            bdese2025.anciennete.moins5,
+                            bdese2025.anciennete.de5a9,
+                            bdese2025.anciennete.de10a14,
+                            bdese2025.anciennete.de15a19,
+                            bdese2025.anciennete.plus20
+                        ],
+                        backgroundColor: ['#28a745', '#4e9bf9', '#fd7e14', '#6f42c1', '#1a3351'],
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right', labels: { font: { size: 11 }, padding: 10 } },
+                        tooltip: {
+                            callbacks: {
+                                label: function(ctx) {
+                                    var total = ctx.dataset.data.reduce(function(a, b) { return a + b; }, 0);
+                                    return ctx.label + ' — ' + ((ctx.parsed / total) * 100).toFixed(1) + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        })();
+    </script>
+        </div>
+    </div>
+</body>
+</html>

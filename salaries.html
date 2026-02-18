@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Effectif | INPACT Plus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .sidebar-section-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            padding: 1rem 1rem 0.25rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-to-content">Aller au contenu principal</a>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="Menu principal">
+            <div class="sidebar-user">
+                <div class="user-avatar" aria-hidden="true">👤</div>
+                <div class="user-info">
+                    <div class="user-name">Paul Laurent</div>
+                    <div class="user-id">ID:150001</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav" aria-label="Navigation principale">
+                <a href="index.html">
+                    <span class="icon" aria-hidden="true">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="salaries.html" class="active" aria-current="page">
+                    <span class="icon" aria-hidden="true">👥</span>
+                    <span>Effectif</span>
+                </a>
+                <a href="qualifications.html">
+                    <span class="icon" aria-hidden="true">🏷️</span>
+                    <span>Qualifications</span>
+                </a>
+                <a href="heures-couts.html">
+                    <span class="icon" aria-hidden="true">⏱️</span>
+                    <span>Heures & Coûts</span>
+                </a>
+                <a href="mouvements.html">
+                    <span class="icon" aria-hidden="true">🔄</span>
+                    <span>Mouvements</span>
+                </a>
+                <a href="absences.html">
+                    <span class="icon" aria-hidden="true">📅</span>
+                    <span>Absences</span>
+                </a>
+                <a href="productivite.html">
+                    <span class="icon" aria-hidden="true">⚡</span>
+                    <span>Productivité</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="logo">INPACT</div>
+                <div class="header-center">
+                    <select aria-label="Sélection de l'entreprise">
+                        <option>SARL Tech Solutions</option>
+                    </select>
+                </div>
+                <div class="header-right">
+                    <button type="button" class="header-icon" aria-label="Notifications">🔔</button>
+                    <button type="button" class="header-icon" aria-label="Paramètres">⚙️</button>
+                    <button type="button" class="header-icon" aria-label="Mode sombre">🌙</button>
+                </div>
+            </header>
+
+    <section class="filters">
+        <div class="filters-content">
+            <div class="filter-group">
+                <label for="etablissementFilter">Établissement</label>
+                <select id="etablissementFilter">
+                    <option value="all" selected>3 Sélectionnés</option>
+                </select>
+            </div>
+            <div id="periodPickerContainer"></div>
+        </div>
+    </section>
+
+    <main class="container" id="main-content">
+        <!-- Breadcrumb -->
+        <div style="margin-bottom: 1.5rem; color: var(--text-muted); font-size: 0.9rem;">
+            <a href="index.html" style="color: var(--primary); text-decoration: none;">Tableau de bord</a>
+            <span style="margin: 0 0.5rem;">›</span>
+            <span>Effectif</span>
+        </div>
+
+        <div class="page-header">
+            <h1>Effectif</h1>
+        </div>
+
+        <!-- KPIs -->
+        <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; margin-bottom: 2rem;">
+            <div class="kpi-card">
+                <div class="kpi-label">Effectif total (31/12)</div>
+                <div class="kpi-value" style="font-size: 1.8rem;">51</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Effectif moyen mensuel</div>
+                <div class="kpi-value" style="font-size: 1.8rem;">52,9</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Contrats</div>
+                <div class="kpi-value" style="font-size: 1.8rem;">50 CDI / 1 CDD</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Répartition H/F</div>
+                <div class="kpi-value" style="font-size: 1.8rem;">48 H / 3 F</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Temps plein / partiel</div>
+                <div class="kpi-value" style="font-size: 1.8rem;">47 TP / 4 TP</div>
+            </div>
+        </div>
+
+        <!-- Graphiques 2×2 -->
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-bottom: 2rem;">
+            <!-- Stabilité des effectifs (doughnut) -->
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>Stabilité des effectifs</h2>
+                </div>
+                <div style="height: 300px; padding: 1rem;">
+                    <canvas id="stabiliteChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Répartition F/H par CSP -->
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>Répartition F/H par CSP</h2>
+                </div>
+                <div style="height: 300px; padding: 1rem;">
+                    <canvas id="genderCspChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Pyramide des âges -->
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>Pyramide des âges</h2>
+                </div>
+                <div style="height: 300px; padding: 1rem;">
+                    <canvas id="ageChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Répartition par ancienneté -->
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>Répartition par ancienneté</h2>
+                </div>
+                <div style="height: 300px; padding: 1rem;">
+                    <canvas id="ancienneteChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Synthèse contrats -->
+        <div class="widget" style="margin-bottom: 2rem;">
+            <div class="widget-header">
+                <h2>Synthèse des contrats</h2>
+            </div>
+            <div class="table-container">
+                <table style="font-size: 0.85rem;">
+                    <thead>
+                        <tr>
+                            <th>Indicateur</th>
+                            <th class="number">Valeur</th>
+                            <th class="number">Détail</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>CDI</strong></td>
+                            <td class="number">50</td>
+                            <td class="number">98,0% de l'effectif</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CDD</strong></td>
+                            <td class="number">1</td>
+                            <td class="number">2,0% de l'effectif</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Temps plein</strong></td>
+                            <td class="number">47</td>
+                            <td class="number">92,2% de l'effectif</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Temps partiel</strong></td>
+                            <td class="number">4</td>
+                            <td class="number">7,8% — tous ouvriers</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Effectif permanent</strong></td>
+                            <td class="number">46</td>
+                            <td class="number">Présents toute l'année</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Renvoi vers Mouvements -->
+        <div style="padding: 1rem 1.25rem; background: #f0f4ff; border-left: 4px solid var(--primary); border-radius: 6px; margin-bottom: 2rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+                <div>
+                    <div style="font-weight: 600; color: var(--dark); margin-bottom: 0.2rem;">Mouvements & Turnover</div>
+                    <div style="font-size: 0.82rem; color: var(--text-muted);">+1 entrée, -4 sorties en 2025 (turnover : 4,7%) — Retrouvez l'analyse complète des mouvements et de la stabilité des effectifs.</div>
+                </div>
+                <a href="mouvements.html" style="white-space: nowrap; padding: 0.5rem 1.25rem; background: var(--primary); color: white; border-radius: 6px; text-decoration: none; font-size: 0.82rem; font-weight: 600;">🔄 Mouvements →</a>
+            </div>
+        </div>
+
+        <!-- Lien vers le détail -->
+        <div style="text-align: center; margin: 2rem 0 1rem;">
+            <a href="salaries-detail.html" style="color: var(--primary); font-size: 0.9rem; font-weight: 500; text-decoration: none;">Voir le détail par salarié →</a>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="period-picker.js"></script>
+    <script>
+        PeriodPicker.init('periodPickerContainer', function(range) {
+            // Données statiques pour le prototype — le picker est visuel uniquement
+        });
+    </script>
+    <script>
+        // Chart 0: Stabilité des effectifs (doughnut)
+        new Chart(document.getElementById('stabiliteChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Permanents (46)', 'Entrés en 2025 (5)', 'Sortis en 2025 (4)'],
+                datasets: [{
+                    data: [46, 5, 4],
+                    backgroundColor: ['#4e9bf9', '#28a745', '#dc3545']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'right', labels: { font: { size: 10 }, padding: 8 } },
+                    tooltip: {
+                        callbacks: {
+                            label: function(ctx) {
+                                var total = ctx.dataset.data.reduce(function(a, b) { return a + b; }, 0);
+                                return ctx.label + ' — ' + ((ctx.parsed / total) * 100).toFixed(1) + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Chart 1: Pyramide des âges (horizontal bar)
+        new Chart(document.getElementById('ageChart'), {
+            type: 'bar',
+            data: {
+                labels: ['< 25 ans', '25-34 ans', '35-44 ans', '45-54 ans', '55 ans et +'],
+                datasets: [{
+                    data: [0, 5, 4, 18, 24],
+                    backgroundColor: ['#6c757d', '#28a745', '#4e9bf9', '#fd7e14', '#dc3545'],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { beginAtZero: true, grid: { color: '#f0f0f0' } },
+                    y: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Chart 2: Ancienneté (doughnut)
+        new Chart(document.getElementById('ancienneteChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['< 5 ans (11)', '5-9 ans (5)', '10-14 ans (1)', '15-19 ans (4)', '20+ ans (30)'],
+                datasets: [{
+                    data: [11, 5, 1, 4, 30],
+                    backgroundColor: ['#28a745', '#4e9bf9', '#fd7e14', '#6f42c1', '#1a3351']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'right', labels: { font: { size: 10 }, padding: 6 } },
+                    tooltip: {
+                        callbacks: {
+                            label: function(ctx) {
+                                var total = ctx.dataset.data.reduce(function(a, b) { return a + b; }, 0);
+                                return ctx.label + ' — ' + ((ctx.parsed / total) * 100).toFixed(1) + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Chart 3: H/F par CSP (bar groupé)
+        new Chart(document.getElementById('genderCspChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Cadres', 'Prof. interm.', 'Employés', 'Ouvriers'],
+                datasets: [
+                    { label: 'Femmes', data: [0, 0, 1, 2], backgroundColor: '#e74c8b', borderRadius: 4 },
+                    { label: 'Hommes', data: [5, 6, 0, 37], backgroundColor: '#4e9bf9', borderRadius: 4 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'top', labels: { font: { size: 11 } } } },
+                scales: {
+                    y: { beginAtZero: true, grid: { color: '#f0f0f0' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+    </script>
+        </div>
+    </div>
+</body>
+</html>

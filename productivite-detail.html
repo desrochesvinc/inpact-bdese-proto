@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détail Productivité | INPACT Plus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="Menu principal">
+            <div class="sidebar-user">
+                <div class="user-avatar" aria-hidden="true">👤</div>
+                <div class="user-info">
+                    <div class="user-name">Paul Laurent</div>
+                    <div class="user-id">ID:150001</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav" aria-label="Navigation principale">
+                <a href="index.html">
+                    <span class="icon" aria-hidden="true">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="salaries.html">
+                    <span class="icon" aria-hidden="true">👥</span>
+                    <span>Effectif</span>
+                </a>
+                <a href="qualifications.html">
+                    <span class="icon" aria-hidden="true">🏷️</span>
+                    <span>Qualifications</span>
+                </a>
+                <a href="heures-couts.html">
+                    <span class="icon" aria-hidden="true">⏱️</span>
+                    <span>Heures & Coûts</span>
+                </a>
+                <a href="mouvements.html">
+                    <span class="icon" aria-hidden="true">🔄</span>
+                    <span>Mouvements</span>
+                </a>
+                <a href="absences.html">
+                    <span class="icon" aria-hidden="true">📅</span>
+                    <span>Absences</span>
+                </a>
+                <a href="productivite.html" class="active" aria-current="page">
+                    <span class="icon" aria-hidden="true">⚡</span>
+                    <span>Productivité</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="logo">INPACT</div>
+                <div class="header-center">
+                    <select aria-label="Sélection de l'entreprise">
+                        <option>SARL Tech Solutions</option>
+                    </select>
+                </div>
+                <div class="header-right">
+                    <button type="button" class="header-icon" aria-label="Notifications">🔔</button>
+                    <button type="button" class="header-icon" aria-label="Paramètres">⚙️</button>
+                    <button type="button" class="header-icon" aria-label="Mode sombre">🌙</button>
+                </div>
+            </header>
+
+            <section class="filters">
+                <div class="filters-content">
+                    <div class="filter-group">
+                        <label for="etablissementFilter">Établissement</label>
+                        <select id="etablissementFilter">
+                            <option value="all" selected>3 Sélectionnés</option>
+                        </select>
+                    </div>
+                    <div id="periodPickerContainer"></div>
+                </div>
+            </section>
+
+            <main class="container">
+                <div style="margin-bottom: 1.5rem; color: var(--text-muted); font-size: 0.9rem;">
+                    <a href="index.html" style="color: var(--primary); text-decoration: none;">Tableau de bord</a>
+                    <span style="margin: 0 0.5rem;">›</span>
+                    <a href="productivite.html" style="color: var(--primary); text-decoration: none;">Productivité</a>
+                    <span style="margin: 0 0.5rem;">›</span>
+                    <span>Détail par salarié</span>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <a href="productivite.html" style="color: var(--primary); text-decoration: none; font-weight: 500;">← Retour à la productivité</a>
+                </div>
+
+                <div class="page-header">
+                    <h1>⚡ Productivité par salarié</h1>
+                    <p>Données BDESE • Année 2025 • CA HT : 4 850 000 € • Coût MO : 1 434 900 €</p>
+                </div>
+
+                <div style="padding: 1rem 1.5rem; background: #e3f2fd; border-left: 4px solid var(--primary); border-radius: 6px; margin-bottom: 2rem;">
+                    <p style="margin: 0; color: #1565c0; font-size: 0.95rem;">
+                        <strong>💡 Instructions :</strong> Cliquez sur un salarié pour accéder à sa fiche complète. La productivité (€/h) = CA HT attribué ÷ Heures payées. Le CA HT attribué est une quote-part au prorata des heures payées de chaque salarié.
+                    </p>
+                </div>
+
+                <div class="widget">
+                    <div class="widget-header">
+                        <h2>Détail productivité par salarié</h2>
+                        <button class="btn btn-secondary btn-icon" onclick="exportToExcel('productivite-detail')">📊</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Salarié</th>
+                                    <th>Qualification</th>
+                                    <th class="number">Coût global</th>
+                                    <th class="number">H. payées</th>
+                                    <th class="number">CA HT attribué</th>
+                                    <th class="number">Productivité (€/h)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11372'">
+                                    <td><strong>LEMELLE Franck</strong> <span style="color: var(--text-muted); font-size: 0.85rem;">(11372)</span></td>
+                                    <td>Ouvrier</td>
+                                    <td class="number">34 527 €</td>
+                                    <td class="number">1 820 h</td>
+                                    <td class="number">108 500 €</td>
+                                    <td class="number" style="font-weight: 600; color: #28a745;">59,62 €/h</td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11285'">
+                                    <td><strong>GARNIER Philippe</strong> <span style="color: var(--text-muted); font-size: 0.85rem;">(11285)</span></td>
+                                    <td>Cadre</td>
+                                    <td class="number">42 800 €</td>
+                                    <td class="number">1 750 h</td>
+                                    <td class="number">102 300 €</td>
+                                    <td class="number" style="font-weight: 600; color: #28a745;">58,46 €/h</td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11302'">
+                                    <td><strong>MOREL Catherine</strong> <span style="color: var(--text-muted); font-size: 0.85rem;">(11302)</span></td>
+                                    <td>Cadre</td>
+                                    <td class="number">41 200 €</td>
+                                    <td class="number">1 690 h</td>
+                                    <td class="number">99 800 €</td>
+                                    <td class="number" style="font-weight: 600; color: #28a745;">59,05 €/h</td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11315'">
+                                    <td><strong>DUBOIS Marc</strong> <span style="color: var(--text-muted); font-size: 0.85rem;">(11315)</span></td>
+                                    <td>Prof. interm.</td>
+                                    <td class="number">36 500 €</td>
+                                    <td class="number">1 620 h</td>
+                                    <td class="number">95 400 €</td>
+                                    <td class="number" style="font-weight: 600; color: #28a745;">58,89 €/h</td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11290'">
+                                    <td><strong>PETIT Alain</strong> <span style="color: var(--text-muted); font-size: 0.85rem;">(11290)</span></td>
+                                    <td>Ouvrier qual.</td>
+                                    <td class="number">39 800 €</td>
+                                    <td class="number">1 580 h</td>
+                                    <td class="number">91 200 €</td>
+                                    <td class="number" style="font-weight: 600; color: #28a745;">57,72 €/h</td>
+                                </tr>
+                                <!-- Ligne de séparation -->
+                                <tr style="background: var(--bg-light);">
+                                    <td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                                        <em>... 46 autres salariés ...</em>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tfoot style="background: var(--bg-light); font-weight: 700;">
+                                <tr>
+                                    <td colspan="2">TOTAL (51 salariés)</td>
+                                    <td class="number">1 434 900 €</td>
+                                    <td class="number">83 573 h</td>
+                                    <td class="number">4 850 000 €</td>
+                                    <td class="number" style="color: var(--dark);">58,02 €/h</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <div style="padding: 0.75rem 1rem; background: var(--bg-light); border-radius: 6px; margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted);">
+                    <strong>Note :</strong> CA HT attribué = quote-part au prorata des heures payées de chaque salarié par rapport au total des heures payées.
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button class="btn btn-secondary" onclick="exportToExcel('productivite')">📥 Export Excel</button>
+                    <button class="btn btn-secondary" onclick="window.print()">🖨️ Imprimer</button>
+                </div>
+            </main>
+
+            <script src="script.js"></script>
+            <script src="period-picker.js"></script>
+            <script>
+                PeriodPicker.init('periodPickerContainer', function(range) {
+                    // Données statiques pour le prototype — le picker est visuel uniquement
+                });
+            </script>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synthèse salarié | INPACT Plus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="Menu principal">
+            <div class="sidebar-user">
+                <div class="user-avatar" aria-hidden="true">👤</div>
+                <div class="user-info">
+                    <div class="user-name">Paul Laurent</div>
+                    <div class="user-id">ID:150001</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav" aria-label="Navigation principale">
+                <a href="index.html">
+                    <span class="icon" aria-hidden="true">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="salaries.html" class="active" aria-current="page">
+                    <span class="icon" aria-hidden="true">👥</span>
+                    <span>Effectif</span>
+                </a>
+                <a href="qualifications.html">
+                    <span class="icon" aria-hidden="true">🏷️</span>
+                    <span>Qualifications</span>
+                </a>
+                <a href="heures-couts.html">
+                    <span class="icon" aria-hidden="true">⏱️</span>
+                    <span>Heures & Coûts</span>
+                </a>
+                <a href="mouvements.html">
+                    <span class="icon" aria-hidden="true">🔄</span>
+                    <span>Mouvements</span>
+                </a>
+                <a href="absences.html">
+                    <span class="icon" aria-hidden="true">📅</span>
+                    <span>Absences</span>
+                </a>
+                <a href="productivite.html">
+                    <span class="icon" aria-hidden="true">⚡</span>
+                    <span>Productivité</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="logo">INPACT</div>
+                <div class="header-center">
+                    <select aria-label="Sélection de l'entreprise">
+                        <option>SARL Tech Solutions</option>
+                    </select>
+                </div>
+                <div class="header-right">
+                    <button type="button" class="header-icon" aria-label="Notifications">🔔</button>
+                    <button type="button" class="header-icon" aria-label="Paramètres">⚙️</button>
+                    <button type="button" class="header-icon" aria-label="Mode sombre">🌙</button>
+                </div>
+            </header>
+
+            <section class="filters">
+                <div class="filters-content">
+                    <div class="filter-group">
+                        <label for="etablissementFilter">Établissement</label>
+                        <select id="etablissementFilter">
+                            <option value="all" selected>3 Sélectionnés</option>
+                        </select>
+                    </div>
+                    <div id="periodPickerContainer"></div>
+                </div>
+            </section>
+
+    <!-- Container principal -->
+    <main class="container">
+        <!-- Breadcrumb -->
+        <div style="margin-bottom: 1rem; font-size: 0.9rem; color: var(--text-muted);">
+            <a href="index.html" style="color: var(--primary); text-decoration: none;">Tableau de bord</a>
+            <span style="margin: 0 0.5rem;">›</span>
+            <a href="salaries.html" style="color: var(--primary); text-decoration: none;">Effectif</a>
+            <span style="margin: 0 0.5rem;">›</span>
+            <a href="salaries-detail.html" style="color: var(--primary); text-decoration: none;">Liste des salariés</a>
+            <span style="margin: 0 0.5rem;">›</span>
+            <span>Fiche salarié</span>
+        </div>
+        <div style="margin-bottom: 1.5rem;">
+            <a href="salaries-detail.html" style="color: var(--primary); text-decoration: none; font-weight: 500;">← Retour à la liste des salariés</a>
+        </div>
+
+        <!-- En-tête avec actions -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <div class="page-header" style="margin: 0;">
+                <h1>Synthèse salarié</h1>
+                <h2 style="font-size: 1.8rem; font-weight: 600; color: var(--primary); margin: 0.5rem 0 0 0;">LEMELLE FRANCK</h2>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn btn-secondary" onclick="window.print()">
+                    🖨️ Imprimer / PDF
+                </button>
+                <button class="btn btn-secondary" onclick="exportToExcel('synthese-salarie-lemelle')">
+                    📥 Export Excel
+                </button>
+            </div>
+        </div>
+
+        <!-- Section 1: Situation personnelle -->
+        <div class="widget">
+            <div class="widget-header" style="border-bottom-color: var(--primary);">
+                <h2>Situation personnelle au 31 déc. 2025</h2>
+            </div>
+            <div style="padding: 1.5rem;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Matricule</div>
+                        <div style="font-weight: 600;">11372</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Nom</div>
+                        <div style="font-weight: 600;">LEMELLE</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Prénom(s)</div>
+                        <div style="font-weight: 600;">FRANCK</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Sexe</div>
+                        <div style="font-weight: 600;">Homme</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Date de naissance</div>
+                        <div style="font-weight: 600;">07 Oct 1968 (57 ans)</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Ancienneté</div>
+                        <div style="font-weight: 600;">35 an(s)</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Nationalité</div>
+                        <div style="font-weight: 600;">France</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Adresse</div>
+                        <div style="font-weight: 600;">44 RUE EDISON</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Ville</div>
+                        <div style="font-weight: 600;">76300 SOTTEVILLE LES ROUEN</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Situation professionnelle -->
+        <div class="widget">
+            <div class="widget-header" style="border-bottom-color: var(--success);">
+                <h2>Situation professionnelle au 31 déc. 2025</h2>
+            </div>
+            <div style="padding: 1.5rem;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Emploi</div>
+                        <div style="font-weight: 600;">COND.REGL.LIGNE AUTOMATIS</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Catégorie professionnelle</div>
+                        <div style="font-weight: 600;">Ouvriers</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Positionnement dans la convention collective</div>
+                        <div style="font-weight: 600;">Niveau III, Échelon 1, Coefficient 170</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Nature du contrat</div>
+                        <div style="font-weight: 600;">Contrat de travail à durée indéterminée de droit privé</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Dispositif politique</div>
+                        <div style="font-weight: 600;">Non concerné</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Modalité</div>
+                        <div style="font-weight: 600;">Temps plein</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Quotité</div>
+                        <div style="font-weight: 600;">151,67</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Ratio temps plein</div>
+                        <div style="font-weight: 600;">1</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Date de fin de contrat</div>
+                        <div style="font-weight: 600;">Non concerné</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Travailleur étranger</div>
+                        <div style="font-weight: 600;">Non concerné</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Travailleur handicapé</div>
+                        <div style="font-weight: 600;">Non</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Changement(s) de contrat -->
+        <div class="widget">
+            <div class="widget-header" style="border-bottom-color: var(--text-muted);">
+                <h2>Changement(s) de contrat entre le 1 janv. 2025 et le 31 déc. 2025</h2>
+            </div>
+            <div style="padding: 1.5rem;">
+                <p style="color: var(--text-muted); font-style: italic; text-align: center;">Aucun changement de contrat.</p>
+            </div>
+        </div>
+
+        <!-- Section 4: Rémunération perçue (année) -->
+        <div class="widget">
+            <div class="widget-header" style="border-bottom-color: var(--warning);">
+                <h2>Rémunération perçue entre le 1 janv. 2025 et le 31 déc. 2025</h2>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mois</th>
+                            <th>Brut</th>
+                            <th>Base</th>
+                            <th>Net</th>
+                            <th>Primes</th>
+                            <th>Autres revenus</th>
+                            <th>PAS</th>
+                            <th>Heures sup.</th>
+                            <th>Montant heures sup.</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>janv. 2025</td>
+                            <td class="number">2 606,32 €</td>
+                            <td class="number">2 367,81 €</td>
+                            <td class="number">1 867,31 €</td>
+                            <td class="number"></td>
+                            <td class="number">152,62 €</td>
+                            <td class="number">143,80 €</td>
+                            <td class="number">0 h</td>
+                            <td class="number">0,00 €</td>
+                        </tr>
+                        <tr>
+                            <td>févr. 2025</td>
+                            <td class="number">2 606,32 €</td>
+                            <td class="number">2 367,81 €</td>
+                            <td class="number">1 867,31 €</td>
+                            <td class="number"></td>
+                            <td class="number">152,62 €</td>
+                            <td class="number">143,80 €</td>
+                            <td class="number">0 h</td>
+                            <td class="number">0,00 €</td>
+                        </tr>
+                        <tr>
+                            <td>mars 2025</td>
+                            <td class="number">2 454,27 €</td>
+                            <td class="number">2 367,81 €</td>
+                            <td class="number">1 752,32 €</td>
+                            <td class="number"></td>
+                            <td class="number">136,78 €</td>
+                            <td class="number">141,15 €</td>
+                            <td class="number">0 h</td>
+                            <td class="number">0,00 €</td>
+                        </tr>
+                        <tr>
+                            <td>avr. 2025</td>
+                            <td class="number">3 482,55 €</td>
+                            <td class="number">2 403,33 €</td>
+                            <td class="number">2 498,20 €</td>
+                            <td class="number"></td>
+                            <td class="number">150,15 €</td>
+                            <td class="number">190,93 €</td>
+                            <td class="number">0 h</td>
+                            <td class="number">0,00 €</td>
+                        </tr>
+                        <tr>
+                            <td>mai 2025</td>
+                            <td class="number">2 636,15 €</td>
+                            <td class="number">2 403,33 €</td>
+                            <td class="number">2 072,44 €</td>
+                            <td class="number"></td>
+                            <td class="number">(323,54 €)</td>
+                            <td class="number">159,05 €</td>
+                            <td class="number">0 h</td>
+                            <td class="number">0,00 €</td>
+                        </tr>
+                        <tr>
+                            <td>juin 2025</td>
+                            <td class="number">3 843,51 €</td>
+                            <td class="number">2 403,33 €</td>
+                            <td class="number">2 758,10 €</td>
+                            <td class="number">1 201,67 €</td>
+                            <td class="number">172,73 €</td>
+                            <td class="number">210,35 €</td>
+                            <td class="number">0 h</td>
+                            <td class="number">0,00 €</td>
+                        </tr>
+                        <tr>
+                            <td>juil. 2025</td>
+                            <td class="number">2 632,09 €</td>
+                            <td class="number">2 403,33 €</td>
+                            <td class="number">2 219,27 €</td>
+                            <td class="number">395,87 €</td>
+                            <td class="number">121,04 €</td>
+                            <td class="number">169,94 €</td>
+                            <td class="number">0 h</td>
+                            <td class="number">0,00 €</td>
+                        </tr>
+                        <tr>
+                            <td>août 2025</td>
+                            <td class="number">2 641,84 €</td>
+                            <td class="number">2 403,33 €</td>
+                            <td class="number">2 688,53 €</td>
+                            <td class="number"></td>
+                            <td class="number">1 100,53 €</td>
+                            <td class="number">204,82 €</td>
+                            <td class="number">0 h</td>
+                            <td class="number">0,00 €</td>
+                        </tr>
+                        <tr>
+                            <td>sept. 2025</td>
+                            <td class="number">2 609,99 €</td>
+                            <td class="number">2 403,33 €</td>
+                            <td class="number">1 865,66 €</td>
+                            <td class="number"></td>
+                            <td class="number">150,74 €</td>
+                            <td class="number">148,30 €</td>
+                            <td class="number">0 h</td>
+                            <td class="number">0,00 €</td>
+                        </tr>
+                        <tr>
+                            <td>oct. 2025</td>
+                            <td class="number">2 537,59 €</td>
+                            <td class="number">2 403,33 €</td>
+                            <td class="number">1 810,97 €</td>
+                            <td class="number"></td>
+                            <td class="number">146,88 €</td>
+                            <td class="number">146,98 €</td>
+                            <td class="number">0 h</td>
+                            <td class="number">0,00 €</td>
+                        </tr>
+                        <tr>
+                            <td>nov. 2025</td>
+                            <td class="number">3 839,45 €</td>
+                            <td class="number">2 403,33 €</td>
+                            <td class="number">3 415,72 €</td>
+                            <td class="number">1 201,67 €</td>
+                            <td class="number">954,06 €</td>
+                            <td class="number">267,53 €</td>
+                            <td class="number">0 h</td>
+                            <td class="number">0,00 €</td>
+                        </tr>
+                        <tr>
+                            <td>déc. 2025</td>
+                            <td class="number">2 636,97 €</td>
+                            <td class="number">2 403,33 €</td>
+                            <td class="number">1 885,05 €</td>
+                            <td class="number"></td>
+                            <td class="number">137,51 €</td>
+                            <td class="number">149,79 €</td>
+                            <td class="number">0 h</td>
+                            <td class="number">0,00 €</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr style="background: var(--bg-light); font-weight: 700;">
+                            <td>Total</td>
+                            <td class="number">34 527,05 €</td>
+                            <td class="number">28 733,40 €</td>
+                            <td class="number">26 700,88 €</td>
+                            <td class="number">2 799,21 €</td>
+                            <td class="number">3 052,12 €</td>
+                            <td class="number">2 076,44 €</td>
+                            <td class="number">0 h</td>
+                            <td class="number">0,00 €</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+        <!-- Section 4bis: Allègement Fillon & Heures supplémentaires -->
+        <div class="widget">
+            <div class="widget-header" style="border-bottom-color: #28a745;">
+                <h2>Allègement Fillon & Heures supplémentaires — Année 2025</h2>
+            </div>
+            <div style="padding: 1.5rem;">
+                <!-- KPIs Fillon -->
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-bottom: 1.5rem;">
+                    <div style="padding: 1.1rem; background: #f0fdf4; border-radius: 8px; text-align: center; border: 1px solid #bbf7d0;">
+                        <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.25rem;">Allègement Fillon</div>
+                        <div style="font-size: 1.6rem; font-weight: 700; color: #1a6b35;">2 840 €</div>
+                        <div style="font-size: 0.73rem; color: var(--text-muted); margin-top: 0.25rem;">annuel</div>
+                    </div>
+                    <div style="padding: 1.1rem; background: #fff5f5; border-radius: 8px; text-align: center; border: 1px solid #fecaca;">
+                        <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.25rem;">Perte Fillon (HS)</div>
+                        <div style="font-size: 1.6rem; font-weight: 700; color: #dc3545;">-680 €</div>
+                        <div style="font-size: 0.73rem; color: var(--text-muted); margin-top: 0.25rem;">dû aux heures sup.</div>
+                    </div>
+                    <div style="padding: 1.1rem; background: var(--bg-light); border-radius: 8px; text-align: center;">
+                        <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.25rem;">Heures supplémentaires</div>
+                        <div style="font-size: 1.6rem; font-weight: 700; color: var(--dark);">145 h</div>
+                        <div style="font-size: 0.73rem; color: var(--text-muted); margin-top: 0.25rem;">sur l'année</div>
+                    </div>
+                    <div style="padding: 1.1rem; background: var(--bg-light); border-radius: 8px; text-align: center;">
+                        <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.25rem;">Fillon net</div>
+                        <div style="font-size: 1.6rem; font-weight: 700; color: #28a745;">2 160 €</div>
+                        <div style="font-size: 0.73rem; color: var(--text-muted); margin-top: 0.25rem;">allègement − perte</div>
+                    </div>
+                </div>
+                <!-- Alerte HS -->
+                <div style="padding: 1rem 1.25rem; background: #fff5f5; border-left: 4px solid #dc3545; border-radius: 6px;">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <span style="font-size: 1.3rem;">⚠️</span>
+                        <div>
+                            <div style="font-weight: 600; color: #dc3545; font-size: 0.9rem;">Volume d'HS élevé — impact sur l'allègement Fillon</div>
+                            <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;">
+                                Les 145 heures supplémentaires augmentent la rémunération au-delà de 1,6 SMIC, réduisant le coefficient Fillon.
+                                Perte estimée : <strong style="color: #dc3545;">680 €</strong> sur l'année.
+                                Envisager un avenant pour augmenter la base contractuelle.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: Primes perçues -->
+        <div class="widget">
+            <div class="widget-header" style="border-bottom-color: var(--primary);">
+                <h2>Primes perçues entre le 1 janv. 2025 et le 31 déc. 2025</h2>
+            </div>
+            <div style="padding: 1.5rem;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start;">
+                    <!-- Graphique doughnut -->
+                    <div style="height: 300px;">
+                        <canvas id="primesChart"></canvas>
+                    </div>
+                    <!-- Tableau détaillé -->
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mois</th>
+                                    <th>Intitulé de la prime</th>
+                                    <th>Montant</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>juin 2025</td>
+                                    <td>Prime liée à l'activité avec période de rattachement spécifique</td>
+                                    <td class="number">1 201,67 €</td>
+                                </tr>
+                                <tr style="background: var(--bg-light); font-weight: 600;">
+                                    <td style="font-style: italic; color: var(--text-muted);">juin 2025</td>
+                                    <td></td>
+                                    <td class="number">1 201,67 €</td>
+                                </tr>
+                                <tr>
+                                    <td>juillet 2025</td>
+                                    <td>Prime de partage de la valeur exonérée socialement et imposable</td>
+                                    <td class="number">395,87 €</td>
+                                </tr>
+                                <tr style="background: var(--bg-light); font-weight: 600;">
+                                    <td style="font-style: italic; color: var(--text-muted);">juillet 2025</td>
+                                    <td></td>
+                                    <td class="number">395,87 €</td>
+                                </tr>
+                                <tr>
+                                    <td>novembre 2025</td>
+                                    <td>Prime liée à l'activité avec période de rattachement spécifique</td>
+                                    <td class="number">1 201,67 €</td>
+                                </tr>
+                                <tr style="background: var(--bg-light); font-weight: 600;">
+                                    <td style="font-style: italic; color: var(--text-muted);">novembre 2025</td>
+                                    <td></td>
+                                    <td class="number">1 201,67 €</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr style="background: var(--bg-light); font-weight: 700;">
+                                    <td>Total</td>
+                                    <td></td>
+                                    <td class="number">2 799,21 €</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 6: Autres revenus perçus -->
+        <div class="widget">
+            <div class="widget-header" style="border-bottom-color: var(--success);">
+                <h2>Autres revenus perçus entre le 1 janv. 2025 et le 31 déc. 2025</h2>
+            </div>
+            <div style="padding: 1.5rem;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start;">
+                    <!-- Graphique pie -->
+                    <div style="height: 300px;">
+                        <canvas id="autresRevenusChart"></canvas>
+                    </div>
+                    <!-- Tableau détaillé -->
+                    <div class="table-container" style="max-height: 500px; overflow-y: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mois</th>
+                                    <th>Intitulé du revenu</th>
+                                    <th>Montant</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Janvier -->
+                                <tr><td>janvier 2025</td><td>Cotisation frais de santé</td><td class="number">58,09 €</td></tr>
+                                <tr><td>janvier 2025</td><td>Cotisation prévoyance et retraite supplémentaire</td><td class="number">40,69 €</td></tr>
+                                <tr><td>janvier 2025</td><td>Frais professionnels remboursés au forfait</td><td class="number">53,84 €</td></tr>
+                                <tr style="background: var(--bg-light); font-weight: 600;"><td style="font-style: italic; color: var(--text-muted);">janvier 2025</td><td></td><td class="number">152,62 €</td></tr>
+                                <!-- Février -->
+                                <tr><td>février 2025</td><td>Cotisation frais de santé</td><td class="number">58,09 €</td></tr>
+                                <tr><td>février 2025</td><td>Cotisation prévoyance et retraite supplémentaire</td><td class="number">40,69 €</td></tr>
+                                <tr><td>février 2025</td><td>Frais professionnels remboursés au forfait</td><td class="number">53,84 €</td></tr>
+                                <tr style="background: var(--bg-light); font-weight: 600;"><td style="font-style: italic; color: var(--text-muted);">février 2025</td><td></td><td class="number">152,62 €</td></tr>
+                                <!-- Mars -->
+                                <tr><td>mars 2025</td><td>Cotisation frais de santé</td><td class="number">58,09 €</td></tr>
+                                <tr><td>mars 2025</td><td>Cotisation prévoyance et retraite supplémentaire</td><td class="number">38,31 €</td></tr>
+                                <tr><td>mars 2025</td><td>Frais professionnels remboursés au forfait</td><td class="number">40,38 €</td></tr>
+                                <tr style="background: var(--bg-light); font-weight: 600;"><td style="font-style: italic; color: var(--text-muted);">mars 2025</td><td></td><td class="number">136,78 €</td></tr>
+                                <!-- Avril -->
+                                <tr><td>avril 2025</td><td>Cotisation frais de santé</td><td class="number">58,09 €</td></tr>
+                                <tr><td>avril 2025</td><td>Cotisation prévoyance et retraite supplémentaire</td><td class="number">54,37 €</td></tr>
+                                <tr><td>avril 2025</td><td>Frais professionnels remboursés au forfait</td><td class="number">37,69 €</td></tr>
+                                <tr style="background: var(--bg-light); font-weight: 600;"><td style="font-style: italic; color: var(--text-muted);">avril 2025</td><td></td><td class="number">150,15 €</td></tr>
+                                <!-- Mai -->
+                                <tr><td>mai 2025</td><td>Intéressement y compris supplément</td><td class="number">(457,78 €)</td></tr>
+                                <tr><td>mai 2025</td><td>Cotisation frais de santé</td><td class="number">58,09 €</td></tr>
+                                <tr><td>mai 2025</td><td>Cotisation prévoyance et retraite supplémentaire</td><td class="number">41,15 €</td></tr>
+                                <tr><td>mai 2025</td><td>Frais professionnels remboursés au forfait</td><td class="number">35,00 €</td></tr>
+                                <tr style="background: var(--bg-light); font-weight: 600;"><td style="font-style: italic; color: var(--text-muted);">mai 2025</td><td></td><td class="number">(323,54 €)</td></tr>
+                                <!-- Juin -->
+                                <tr><td>juin 2025</td><td>Cotisation frais de santé</td><td class="number">58,09 €</td></tr>
+                                <tr><td>juin 2025</td><td>Cotisation prévoyance et retraite supplémentaire</td><td class="number">60,00 €</td></tr>
+                                <tr><td>juin 2025</td><td>Frais professionnels remboursés au forfait</td><td class="number">54,64 €</td></tr>
+                                <tr style="background: var(--bg-light); font-weight: 600;"><td style="font-style: italic; color: var(--text-muted);">juin 2025</td><td></td><td class="number">172,73 €</td></tr>
+                                <!-- Juillet -->
+                                <tr><td>juillet 2025</td><td>Cotisation frais de santé</td><td class="number">58,09 €</td></tr>
+                                <tr><td>juillet 2025</td><td>Cotisation prévoyance et retraite supplémentaire</td><td class="number">41,09 €</td></tr>
+                                <tr><td>juillet 2025</td><td>Frais professionnels remboursés au forfait</td><td class="number">21,86 €</td></tr>
+                                <tr style="background: var(--bg-light); font-weight: 600;"><td style="font-style: italic; color: var(--text-muted);">juillet 2025</td><td></td><td class="number">121,04 €</td></tr>
+                                <!-- Août -->
+                                <tr><td>août 2025</td><td>Intéressement y compris supplément</td><td class="number">946,56 €</td></tr>
+                                <tr><td>août 2025</td><td>Cotisation frais de santé</td><td class="number">58,09 €</td></tr>
+                                <tr><td>août 2025</td><td>Cotisation prévoyance et retraite supplémentaire</td><td class="number">41,24 €</td></tr>
+                                <tr><td>août 2025</td><td>Frais professionnels remboursés au forfait</td><td class="number">54,64 €</td></tr>
+                                <tr style="background: var(--bg-light); font-weight: 600;"><td style="font-style: italic; color: var(--text-muted);">août 2025</td><td></td><td class="number">1 100,53 €</td></tr>
+                                <!-- Septembre -->
+                                <tr><td>septembre 2025</td><td>Cotisation frais de santé</td><td class="number">58,09 €</td></tr>
+                                <tr><td>septembre 2025</td><td>Cotisation prévoyance et retraite supplémentaire</td><td class="number">40,74 €</td></tr>
+                                <tr><td>septembre 2025</td><td>Frais professionnels remboursés au forfait</td><td class="number">51,91 €</td></tr>
+                                <tr style="background: var(--bg-light); font-weight: 600;"><td style="font-style: italic; color: var(--text-muted);">septembre 2025</td><td></td><td class="number">150,74 €</td></tr>
+                                <!-- Octobre -->
+                                <tr><td>octobre 2025</td><td>Cotisation frais de santé</td><td class="number">58,09 €</td></tr>
+                                <tr><td>octobre 2025</td><td>Cotisation prévoyance et retraite supplémentaire</td><td class="number">39,61 €</td></tr>
+                                <tr><td>octobre 2025</td><td>Frais professionnels remboursés au forfait</td><td class="number">49,18 €</td></tr>
+                                <tr style="background: var(--bg-light); font-weight: 600;"><td style="font-style: italic; color: var(--text-muted);">octobre 2025</td><td></td><td class="number">146,88 €</td></tr>
+                                <!-- Novembre -->
+                                <tr><td>novembre 2025</td><td>Intéressement y compris supplément</td><td class="number">795,05 €</td></tr>
+                                <tr><td>novembre 2025</td><td>Cotisation frais de santé</td><td class="number">58,09 €</td></tr>
+                                <tr><td>novembre 2025</td><td>Cotisation prévoyance et retraite supplémentaire</td><td class="number">59,94 €</td></tr>
+                                <tr><td>novembre 2025</td><td>Frais professionnels remboursés au forfait</td><td class="number">40,98 €</td></tr>
+                                <tr style="background: var(--bg-light); font-weight: 600;"><td style="font-style: italic; color: var(--text-muted);">novembre 2025</td><td></td><td class="number">954,06 €</td></tr>
+                                <!-- Décembre -->
+                                <tr><td>décembre 2025</td><td>Cotisation frais de santé</td><td class="number">58,09 €</td></tr>
+                                <tr><td>décembre 2025</td><td>Cotisation prévoyance et retraite supplémentaire</td><td class="number">41,17 €</td></tr>
+                                <tr><td>décembre 2025</td><td>Frais professionnels remboursés au forfait</td><td class="number">38,25 €</td></tr>
+                                <tr style="background: var(--bg-light); font-weight: 600;"><td style="font-style: italic; color: var(--text-muted);">décembre 2025</td><td></td><td class="number">137,51 €</td></tr>
+                            </tbody>
+                            <tfoot>
+                                <tr style="background: var(--bg-light); font-weight: 700;">
+                                    <td>Total</td>
+                                    <td></td>
+                                    <td class="number">3 052,12 €</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 7: Absentéisme -->
+        <div class="widget">
+            <div class="widget-header" style="border-bottom-color: var(--danger);">
+                <h2>Absentéisme entre le 1 janv. 2025 et le 31 déc. 2025</h2>
+            </div>
+            <div style="padding: 1.5rem;">
+                <!-- Graphique évolution combiné bar + line -->
+                <div style="height: 350px; margin-bottom: 2rem;">
+                    <canvas id="absenteismeChart"></canvas>
+                </div>
+
+                <!-- Tableau mensuel -->
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mois</th>
+                                <th>Heures d'absences</th>
+                                <th>Heures de présences</th>
+                                <th>Ratio d'absentéisme</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>janv. 2025</td><td class="number">0 h</td><td class="number">169,7 h</td><td class="number">0 %</td></tr>
+                            <tr><td>févr. 2025</td><td class="number">0 h</td><td class="number">169,7 h</td><td class="number">0 %</td></tr>
+                            <tr><td>mars 2025</td><td class="number">35 h</td><td class="number">134,7 h</td><td class="number"><span class="badge badge-alert">20,63 %</span></td></tr>
+                            <tr><td>avr. 2025</td><td class="number">0 h</td><td class="number">169,7 h</td><td class="number">0 %</td></tr>
+                            <tr><td>mai 2025</td><td class="number">0 h</td><td class="number">169,7 h</td><td class="number">0 %</td></tr>
+                            <tr><td>juin 2025</td><td class="number">0 h</td><td class="number">169,7 h</td><td class="number">0 %</td></tr>
+                            <tr><td>juil. 2025</td><td class="number">0 h</td><td class="number">169,7 h</td><td class="number">0 %</td></tr>
+                            <tr><td>août 2025</td><td class="number">0 h</td><td class="number">169,7 h</td><td class="number">0 %</td></tr>
+                            <tr><td>sept. 2025</td><td class="number">15,7 h</td><td class="number">154 h</td><td class="number"><span class="badge badge-warning">9,23 %</span></td></tr>
+                            <tr><td>oct. 2025</td><td class="number">31,3 h</td><td class="number">138,3 h</td><td class="number"><span class="badge badge-alert">18,46 %</span></td></tr>
+                            <tr><td>nov. 2025</td><td class="number">0 h</td><td class="number">169,7 h</td><td class="number">0 %</td></tr>
+                            <tr><td>déc. 2025</td><td class="number">0 h</td><td class="number">169,7 h</td><td class="number">0 %</td></tr>
+                        </tbody>
+                        <tfoot>
+                            <tr style="background: var(--bg-light); font-weight: 700;">
+                                <td>Total</td>
+                                <td class="number">82 h</td>
+                                <td class="number">1 953,8 h</td>
+                                <td class="number"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 8: Arrêts de travail -->
+        <div class="widget">
+            <div class="widget-header" style="border-bottom-color: var(--danger);">
+                <h2>Arrêts de travail entre le 1 janv. 2025 et le 31 déc. 2025</h2>
+            </div>
+            <div style="padding: 1.5rem;">
+                <div style="display: grid; grid-template-columns: 300px 1fr; gap: 2rem; align-items: start;">
+                    <!-- Graphique pie motifs -->
+                    <div style="height: 250px;">
+                        <canvas id="arretsChart"></canvas>
+                    </div>
+                    <!-- Tableau détaillé -->
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Début</th>
+                                    <th>Fin</th>
+                                    <th>Motif</th>
+                                    <th>Durée</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>24/03/2025</td>
+                                    <td>30/03/2025</td>
+                                    <td>maladie</td>
+                                    <td class="number">7 jours ouvrés</td>
+                                </tr>
+                                <tr style="background: var(--bg-light); font-weight: 600;">
+                                    <td style="font-style: italic; color: var(--text-muted);">mars 2025</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td class="number">7 jours ouvrés</td>
+                                </tr>
+                                <tr>
+                                    <td>11/09/2025</td>
+                                    <td>14/09/2025</td>
+                                    <td>maladie</td>
+                                    <td class="number">4 jours ouvrés</td>
+                                </tr>
+                                <tr style="background: var(--bg-light); font-weight: 600;">
+                                    <td style="font-style: italic; color: var(--text-muted);">septembre 2025</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td class="number">4 jours ouvrés</td>
+                                </tr>
+                                <tr>
+                                    <td>14/10/2025</td>
+                                    <td>19/10/2025</td>
+                                    <td>maladie</td>
+                                    <td class="number">6 jours ouvrés</td>
+                                </tr>
+                                <tr style="background: var(--bg-light); font-weight: 600;">
+                                    <td style="font-style: italic; color: var(--text-muted);">octobre 2025</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td class="number">6 jours ouvrés</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr style="background: var(--bg-light); font-weight: 700;">
+                                    <td>Total</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td class="number">17 jours ouvrés</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pied de page -->
+        <div style="margin-top: 3rem; padding-top: 2rem; border-top: 2px solid var(--border); text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+            <p>Synthèse générée automatiquement le 04/02/2026 par INPACT Plus</p>
+            <p style="margin-top: 0.5rem;">Données issues du logiciel de paie SILAE • ENTREPRISE DEMO</p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="period-picker.js"></script>
+    <script>
+        PeriodPicker.init('periodPickerContainer', function(range) {
+            // Données statiques pour le prototype — le picker est visuel uniquement
+        });
+    </script>
+    <script>
+        // Graphique Primes - Doughnut
+        new Chart(document.getElementById('primesChart'), {
+            type: 'doughnut',
+            data: {
+                labels: [
+                    'Prime de partage de la valeur exonérée socialement et imposable',
+                    'Prime liée à l\'activité avec période de rattachement spécifique'
+                ],
+                datasets: [{
+                    data: [395.87, 2403.34],
+                    backgroundColor: ['#dc3545', '#1a3351']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            boxWidth: 12,
+                            font: { size: 11 },
+                            padding: 15
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(ctx) {
+                                const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                                const pct = ((ctx.raw / total) * 100).toFixed(1);
+                                return ctx.label + ': ' + ctx.raw.toLocaleString('fr-FR', {style: 'currency', currency: 'EUR'}) + ' (' + pct + '%)';
+                            }
+                        }
+                    }
+                }
+            },
+            plugins: [{
+                id: 'doughnutLabels',
+                afterDraw(chart) {
+                    const { ctx, data } = chart;
+                    const total = data.datasets[0].data.reduce((a, b) => a + b, 0);
+                    chart.getDatasetMeta(0).data.forEach((arc, i) => {
+                        const pct = ((data.datasets[0].data[i] / total) * 100).toFixed(1) + '%';
+                        const { x, y } = arc.tooltipPosition();
+                        ctx.save();
+                        ctx.fillStyle = '#fff';
+                        ctx.font = 'bold 13px Poppins';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(pct, x, y);
+                        ctx.restore();
+                    });
+                }
+            }]
+        });
+
+        // Graphique Autres revenus - Pie
+        new Chart(document.getElementById('autresRevenusChart'), {
+            type: 'pie',
+            data: {
+                labels: [
+                    'Intéressement y compris supplément',
+                    'Cotisation frais de santé',
+                    'Cotisation prévoyance et retraite supplémentaire',
+                    'Frais professionnels remboursés au forfait'
+                ],
+                datasets: [{
+                    data: [1283.83, 697.08, 539.00, 532.21],
+                    backgroundColor: ['#dc3545', '#1a3351', '#8bc34a', '#fd7e14']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            boxWidth: 12,
+                            font: { size: 11 },
+                            padding: 15
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(ctx) {
+                                const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                                const pct = ((ctx.raw / total) * 100).toFixed(1);
+                                return ctx.label + ': ' + ctx.raw.toLocaleString('fr-FR', {style: 'currency', currency: 'EUR'}) + ' (' + pct + '%)';
+                            }
+                        }
+                    }
+                }
+            },
+            plugins: [{
+                id: 'pieLabels',
+                afterDraw(chart) {
+                    const { ctx, data } = chart;
+                    const total = data.datasets[0].data.reduce((a, b) => a + b, 0);
+                    chart.getDatasetMeta(0).data.forEach((arc, i) => {
+                        const pct = ((data.datasets[0].data[i] / total) * 100).toFixed(1) + '%';
+                        const { x, y } = arc.tooltipPosition();
+                        ctx.save();
+                        ctx.fillStyle = '#fff';
+                        ctx.font = 'bold 12px Poppins';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(pct, x, y);
+                        ctx.restore();
+                    });
+                }
+            }]
+        });
+
+        // Graphique Absentéisme - Combo bar + line (comme le PDF Silae BI)
+        new Chart(document.getElementById('absenteismeChart'), {
+            type: 'bar',
+            data: {
+                labels: ['janv. 2025', 'févr. 2025', 'mars 2025', 'avr. 2025', 'mai 2025', 'juin 2025', 'juil. 2025', 'août 2025', 'sept. 2025', 'oct. 2025', 'nov. 2025', 'déc. 2025'],
+                datasets: [
+                    {
+                        label: 'Heures d\'absences',
+                        data: [0, 0, 35, 0, 0, 0, 0, 0, 15.7, 31.3, 0, 0],
+                        backgroundColor: '#dc3545',
+                        stack: 'stack1',
+                        order: 2
+                    },
+                    {
+                        label: 'Heures de présences',
+                        data: [169.7, 169.7, 134.7, 169.7, 169.7, 169.7, 169.7, 169.7, 154, 138.3, 169.7, 169.7],
+                        backgroundColor: '#28a745',
+                        stack: 'stack1',
+                        order: 2
+                    },
+                    {
+                        label: 'Ratio d\'absentéisme',
+                        data: [0, 0, 20.63, 0, 0, 0, 0, 0, 9.23, 18.46, 0, 0],
+                        type: 'line',
+                        borderColor: '#8bc34a',
+                        backgroundColor: '#8bc34a',
+                        pointBackgroundColor: '#8bc34a',
+                        pointRadius: 4,
+                        borderWidth: 2,
+                        fill: false,
+                        yAxisID: 'yRatio',
+                        order: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top' },
+                    tooltip: {
+                        callbacks: {
+                            label: function(ctx) {
+                                if (ctx.dataset.yAxisID === 'yRatio') {
+                                    return ctx.dataset.label + ': ' + ctx.raw + ' %';
+                                }
+                                return ctx.dataset.label + ': ' + ctx.raw + ' h';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        stacked: true
+                    },
+                    y: {
+                        stacked: true,
+                        beginAtZero: true,
+                        position: 'right',
+                        title: {
+                            display: true,
+                            text: 'Nombre d\'heures'
+                        },
+                        max: 200
+                    },
+                    yRatio: {
+                        position: 'left',
+                        beginAtZero: true,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: 'Ratio d\'absentéisme'
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        },
+                        grid: {
+                            drawOnChartArea: false
+                        }
+                    }
+                }
+            }
+        });
+
+        // Graphique Arrêts de travail - Pie par motif
+        new Chart(document.getElementById('arretsChart'), {
+            type: 'pie',
+            data: {
+                labels: ['maladie'],
+                datasets: [{
+                    data: [17],
+                    backgroundColor: ['#dc3545']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            boxWidth: 12,
+                            font: { size: 12 },
+                            padding: 15
+                        }
+                    }
+                }
+            },
+            plugins: [{
+                id: 'arretLabels',
+                afterDraw(chart) {
+                    const { ctx, data } = chart;
+                    chart.getDatasetMeta(0).data.forEach((arc, i) => {
+                        const { x, y } = arc.tooltipPosition();
+                        ctx.save();
+                        ctx.fillStyle = '#fff';
+                        ctx.font = 'bold 16px Poppins';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText('100%', x, y);
+                        ctx.restore();
+                    });
+                }
+            }]
+        });
+    </script>
+        </div>
+    </div>
+</body>
+</html>

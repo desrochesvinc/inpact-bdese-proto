@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détail Mouvements | INPACT Plus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="Menu principal">
+            <div class="sidebar-user">
+                <div class="user-avatar" aria-hidden="true">👤</div>
+                <div class="user-info">
+                    <div class="user-name">Paul Laurent</div>
+                    <div class="user-id">ID:150001</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav" aria-label="Navigation principale">
+                <a href="index.html">
+                    <span class="icon" aria-hidden="true">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="salaries.html">
+                    <span class="icon" aria-hidden="true">👥</span>
+                    <span>Effectif</span>
+                </a>
+                <a href="qualifications.html">
+                    <span class="icon" aria-hidden="true">🏷️</span>
+                    <span>Qualifications</span>
+                </a>
+                <a href="heures-couts.html">
+                    <span class="icon" aria-hidden="true">⏱️</span>
+                    <span>Heures & Coûts</span>
+                </a>
+                <a href="mouvements.html" class="active" aria-current="page">
+                    <span class="icon" aria-hidden="true">🔄</span>
+                    <span>Mouvements</span>
+                </a>
+                <a href="absences.html">
+                    <span class="icon" aria-hidden="true">📅</span>
+                    <span>Absences</span>
+                </a>
+                <a href="productivite.html">
+                    <span class="icon" aria-hidden="true">⚡</span>
+                    <span>Productivité</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="logo">INPACT</div>
+                <div class="header-center">
+                    <select aria-label="Sélection de l'entreprise">
+                        <option>SARL Tech Solutions</option>
+                    </select>
+                </div>
+                <div class="header-right">
+                    <button type="button" class="header-icon" aria-label="Notifications">🔔</button>
+                    <button type="button" class="header-icon" aria-label="Paramètres">⚙️</button>
+                    <button type="button" class="header-icon" aria-label="Mode sombre">🌙</button>
+                </div>
+            </header>
+
+            <section class="filters">
+                <div class="filters-content">
+                    <div class="filter-group">
+                        <label for="etablissementFilter">Établissement</label>
+                        <select id="etablissementFilter">
+                            <option value="all" selected>3 Sélectionnés</option>
+                        </select>
+                    </div>
+                    <div id="periodPickerContainer"></div>
+                </div>
+            </section>
+
+            <main class="container">
+                <div style="margin-bottom: 1.5rem; color: var(--text-muted); font-size: 0.9rem;">
+                    <a href="index.html" style="color: var(--primary); text-decoration: none;">Tableau de bord</a>
+                    <span style="margin: 0 0.5rem;">›</span>
+                    <a href="mouvements.html" style="color: var(--primary); text-decoration: none;">Mouvements</a>
+                    <span style="margin: 0 0.5rem;">›</span>
+                    <span>Détail des mouvements</span>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <a href="mouvements.html" style="color: var(--primary); text-decoration: none; font-weight: 500;">← Retour aux mouvements</a>
+                </div>
+
+                <div class="page-header">
+                    <h1>🔄 Mouvements de personnel</h1>
+                    <p>Données BDESE • Année 2025 • 1 entrée • 4 départs • Solde : -3</p>
+                </div>
+
+                <div style="padding: 1rem 1.5rem; background: #e3f2fd; border-left: 4px solid var(--primary); border-radius: 6px; margin-bottom: 2rem;">
+                    <p style="margin: 0; color: #1565c0; font-size: 0.95rem;">
+                        <strong>💡 Instructions :</strong> Cliquez sur un salarié pour accéder à sa fiche complète. 🟢 = Entrée (embauche), 🔴 = Sortie (départ). Les motifs sont indiqués par des badges colorés.
+                    </p>
+                </div>
+
+                <div class="widget">
+                    <div class="widget-header">
+                        <h2>Détail des mouvements 2025</h2>
+                        <button class="btn btn-secondary btn-icon" onclick="exportToExcel('evolution-detail')">📊</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Salarié</th>
+                                    <th>Qualification</th>
+                                    <th>Type mouvement</th>
+                                    <th>Date</th>
+                                    <th>Motif</th>
+                                    <th>Contrat</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11498'">
+                                    <td><strong>DUPONT Marie</strong> <span style="color: var(--text-muted); font-size: 0.85rem;">(11498)</span></td>
+                                    <td>Employée polyvalente</td>
+                                    <td><span style="background: #28a745; color: white; padding: 2px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">🟢 Entrée</span></td>
+                                    <td>12/08/2025</td>
+                                    <td><span style="background: #28a745; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">Embauche</span></td>
+                                    <td><span style="background: #fd7e14; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">CDD</span></td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11412'">
+                                    <td><strong>MARTINEZ Lucas</strong> <span style="color: var(--text-muted); font-size: 0.85rem;">(11412)</span></td>
+                                    <td>Ouvrier qualifié</td>
+                                    <td><span style="background: #dc3545; color: white; padding: 2px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">🔴 Sortie</span></td>
+                                    <td>15/05/2025</td>
+                                    <td><span style="background: #dc3545; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">Démission</span></td>
+                                    <td><span style="background: #28a745; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">CDI</span></td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11389'">
+                                    <td><strong>BERNARD Sophie</strong> <span style="color: var(--text-muted); font-size: 0.85rem;">(11389)</span></td>
+                                    <td>Prof. intermédiaire</td>
+                                    <td><span style="background: #dc3545; color: white; padding: 2px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">🔴 Sortie</span></td>
+                                    <td>30/09/2025</td>
+                                    <td><span style="background: #fd7e14; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">Rupture conv.</span></td>
+                                    <td><span style="background: #28a745; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">CDI</span></td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11401'">
+                                    <td><strong>ROUX Pierre</strong> <span style="color: var(--text-muted); font-size: 0.85rem;">(11401)</span></td>
+                                    <td>Ouvrier</td>
+                                    <td><span style="background: #dc3545; color: white; padding: 2px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">🔴 Sortie</span></td>
+                                    <td>15/10/2025</td>
+                                    <td><span style="background: #4e9bf9; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">Départ retraite</span></td>
+                                    <td><span style="background: #28a745; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">CDI</span></td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11445'">
+                                    <td><strong>LEFEVRE Jean</strong> <span style="color: var(--text-muted); font-size: 0.85rem;">(11445)</span></td>
+                                    <td>Ouvrier</td>
+                                    <td><span style="background: #dc3545; color: white; padding: 2px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">🔴 Sortie</span></td>
+                                    <td>30/11/2025</td>
+                                    <td><span style="background: #6f42c1; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">Lic. inaptitude</span></td>
+                                    <td><span style="background: #28a745; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">CDI</span></td>
+                                </tr>
+                            </tbody>
+                            <tfoot style="background: var(--bg-light); font-weight: 700;">
+                                <tr>
+                                    <td colspan="2">TOTAL</td>
+                                    <td>1 entrée / 4 sorties</td>
+                                    <td colspan="2">Solde : -3</td>
+                                    <td>4 CDI / 1 CDD</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button class="btn btn-secondary" onclick="exportToExcel('evolution')">📥 Export Excel</button>
+                    <button class="btn btn-secondary" onclick="window.print()">🖨️ Imprimer</button>
+                </div>
+            </main>
+
+            <script src="script.js"></script>
+            <script src="period-picker.js"></script>
+            <script>
+                PeriodPicker.init('periodPickerContainer', function(range) {
+                    // Données statiques pour le prototype — le picker est visuel uniquement
+                });
+            </script>
+        </div>
+    </div>
+</body>
+</html>

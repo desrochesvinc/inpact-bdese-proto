@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls:*)",
+      "Bash(file:*)",
+      "Bash(wc:*)",
+      "Bash(brew install:*)",
+      "Bash(sudo apt-get install:*)",
+      "Bash(conda install:*)",
+      "Bash(pip3 install:*)",
+      "Bash(python3:*)",
+      "Bash(lsof:*)",
+      "Bash(curl:*)",
+      "Bash(open:*)",
+      "Bash(node:*)",
+      "Bash(echo:*)",
+      "Bash(for f in \"/Users/vincentdsr/Desktop/INPACT/Tableau main d''oeuvre/tableau-mo-navigation-sidebar-v5/tableau-mo/\"*.html)",
+      "Bash(do sed -i '' 's/Tous les établissements/3 Sélectionnés/g' \"$f\")",
+      "Bash(done)",
+      "Bash(grep:*)",
+      "Bash(while read line)",
+      "Bash(do echo \"  $line\")",
+      "Bash(gh auth:*)",
+      "Bash(git --version:*)",
+      "Bash(unzip:*)",
+      "Bash(/tmp/gh/gh_2.67.0_macOS_arm64/bin/gh:*)"
+    ]
+  }
+}

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détail Absences | INPACT Plus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="Menu principal">
+            <div class="sidebar-user">
+                <div class="user-avatar" aria-hidden="true">👤</div>
+                <div class="user-info">
+                    <div class="user-name">Paul Laurent</div>
+                    <div class="user-id">ID:150001</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav" aria-label="Navigation principale">
+                <a href="index.html">
+                    <span class="icon" aria-hidden="true">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="salaries.html">
+                    <span class="icon" aria-hidden="true">👥</span>
+                    <span>Effectif</span>
+                </a>
+                <a href="qualifications.html">
+                    <span class="icon" aria-hidden="true">🏷️</span>
+                    <span>Qualifications</span>
+                </a>
+                <a href="heures-couts.html">
+                    <span class="icon" aria-hidden="true">⏱️</span>
+                    <span>Heures & Coûts</span>
+                </a>
+                <a href="mouvements.html">
+                    <span class="icon" aria-hidden="true">🔄</span>
+                    <span>Mouvements</span>
+                </a>
+                <a href="absences.html" class="active" aria-current="page">
+                    <span class="icon" aria-hidden="true">📅</span>
+                    <span>Absences</span>
+                </a>
+                <a href="productivite.html">
+                    <span class="icon" aria-hidden="true">⚡</span>
+                    <span>Productivité</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="logo">INPACT</div>
+                <div class="header-center">
+                    <select aria-label="Sélection de l'entreprise">
+                        <option>SARL Tech Solutions</option>
+                    </select>
+                </div>
+                <div class="header-right">
+                    <button type="button" class="header-icon" aria-label="Notifications">🔔</button>
+                    <button type="button" class="header-icon" aria-label="Paramètres">⚙️</button>
+                    <button type="button" class="header-icon" aria-label="Mode sombre">🌙</button>
+                </div>
+            </header>
+
+            <section class="filters">
+                <div class="filters-content">
+                    <div class="filter-group">
+                        <label for="etablissementFilter">Établissement</label>
+                        <select id="etablissementFilter">
+                            <option value="all" selected>3 Sélectionnés</option>
+                        </select>
+                    </div>
+                    <div id="periodPickerContainer"></div>
+                </div>
+            </section>
+
+            <main class="container">
+                <div style="margin-bottom: 1.5rem; color: var(--text-muted); font-size: 0.9rem;">
+                    <a href="index.html" style="color: var(--primary); text-decoration: none;">Tableau de bord</a>
+                    <span style="margin: 0 0.5rem;">›</span>
+                    <a href="absences.html" style="color: var(--primary); text-decoration: none;">Absences</a>
+                    <span style="margin: 0 0.5rem;">›</span>
+                    <span>Détails par salarié</span>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <a href="absences.html" style="color: var(--primary); text-decoration: none; font-weight: 500;">← Retour aux absences</a>
+                </div>
+
+                <div class="page-header">
+                    <h1>🏥 Détail des absences par salarié</h1>
+                    <p>Données BDESE • Année 2025 • 1 184,6 jours d'absence</p>
+                </div>
+
+                <div style="padding: 1rem 1.5rem; background: #e3f2fd; border-left: 4px solid var(--primary); border-radius: 6px; margin-bottom: 2rem;">
+                    <p style="margin: 0; color: #1565c0; font-size: 0.95rem;">
+                        <strong>💡 Instructions :</strong> Les salariés avec le plus d'heures d'absences sont en haut. Rouge = maladie, Bleu = congés, Orange = formation.
+                    </p>
+                </div>
+
+                <div class="widget">
+                    <div class="widget-header">
+                        <h2>Top 15 salariés absents</h2>
+                        <button class="btn btn-secondary btn-icon" onclick="exportToExcel('absences-detail')">📊</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Rang</th>
+                                    <th>Salarié</th>
+                                    <th>Qualification</th>
+                                    <th>Total absences</th>
+                                    <th>Maladie</th>
+                                    <th>Congés payés</th>
+                                    <th>Formation</th>
+                                    <th>Autres</th>
+                                    <th>% H. payées</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11375'">
+                                    <td class="number">1</td>
+                                    <td><strong>MARTIN Sophie</strong></td>
+                                    <td>Swing</td>
+                                    <td class="number"><strong>48,0 h</strong></td>
+                                    <td class="number" style="color: var(--danger);">24,0 h</td>
+                                    <td class="number" style="color: var(--primary);">16,0 h</td>
+                                    <td class="number" style="color: var(--warning);">8,0 h</td>
+                                    <td class="number">0,0 h</td>
+                                    <td class="number">31,4%</td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11380'">
+                                    <td class="number">2</td>
+                                    <td><strong>LOPEZ Juan</strong></td>
+                                    <td>Équipier polyvalent</td>
+                                    <td class="number"><strong>42,0 h</strong></td>
+                                    <td class="number" style="color: var(--danger);">28,0 h</td>
+                                    <td class="number" style="color: var(--primary);">14,0 h</td>
+                                    <td class="number" style="color: var(--warning);">0,0 h</td>
+                                    <td class="number">0,0 h</td>
+                                    <td class="number">27,5%</td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11381'">
+                                    <td class="number">3</td>
+                                    <td><strong>ROUSSEAU Julie</strong></td>
+                                    <td>Équipière polyvalente</td>
+                                    <td class="number"><strong>38,0 h</strong></td>
+                                    <td class="number" style="color: var(--danger);">18,0 h</td>
+                                    <td class="number" style="color: var(--primary);">20,0 h</td>
+                                    <td class="number" style="color: var(--warning);">0,0 h</td>
+                                    <td class="number">0,0 h</td>
+                                    <td class="number">24,8%</td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11379'">
+                                    <td class="number">4</td>
+                                    <td><strong>GARCIA Maria</strong></td>
+                                    <td>Équipière polyvalente</td>
+                                    <td class="number"><strong>35,0 h</strong></td>
+                                    <td class="number" style="color: var(--danger);">15,0 h</td>
+                                    <td class="number" style="color: var(--primary);">12,0 h</td>
+                                    <td class="number" style="color: var(--warning);">8,0 h</td>
+                                    <td class="number">0,0 h</td>
+                                    <td class="number">22,9%</td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11378'">
+                                    <td class="number">5</td>
+                                    <td><strong>PETIT Thomas</strong></td>
+                                    <td>Équipier polyvalent</td>
+                                    <td class="number"><strong>32,0 h</strong></td>
+                                    <td class="number" style="color: var(--danger);">18,0 h</td>
+                                    <td class="number" style="color: var(--primary);">14,0 h</td>
+                                    <td class="number" style="color: var(--warning);">0,0 h</td>
+                                    <td class="number">0,0 h</td>
+                                    <td class="number">20,9%</td>
+                                </tr>
+                                <!-- Ligne de séparation -->
+                                <tr style="background: var(--bg-light);">
+                                    <td colspan="9" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                                        <em>... 10 autres salariés ...</em>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tfoot style="background: var(--bg-light); font-weight: 700;">
+                                <tr>
+                                    <td colspan="3">TOTAL</td>
+                                    <td class="number">382,0 h</td>
+                                    <td class="number">138,0 h</td>
+                                    <td class="number">156,0 h</td>
+                                    <td class="number">52,0 h</td>
+                                    <td class="number">36,0 h</td>
+                                    <td class="number">7,1%</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button class="btn btn-secondary" onclick="exportToExcel('absences')">📥 Export Excel</button>
+                    <button class="btn btn-secondary" onclick="window.print()">🖨️ Imprimer</button>
+                </div>
+            </main>
+
+            <script src="script.js"></script>
+            <script src="period-picker.js"></script>
+            <script>
+                PeriodPicker.init('periodPickerContainer', function(range) {
+                    // Données statiques pour le prototype — le picker est visuel uniquement
+                });
+            </script>
+        </div>
+    </div>
+</body>
+</html>

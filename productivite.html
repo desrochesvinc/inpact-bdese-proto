@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivité & Ratios | INPACT Plus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <a href="#main-content" class="skip-to-content">Aller au contenu principal</a>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="Menu principal">
+            <div class="sidebar-user">
+                <div class="user-avatar" aria-hidden="true">👤</div>
+                <div class="user-info">
+                    <div class="user-name">Paul Laurent</div>
+                    <div class="user-id">ID:150001</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav" aria-label="Navigation principale">
+                <a href="index.html">
+                    <span class="icon" aria-hidden="true">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="salaries.html">
+                    <span class="icon" aria-hidden="true">👥</span>
+                    <span>Effectif</span>
+                </a>
+                <a href="qualifications.html">
+                    <span class="icon" aria-hidden="true">🏷️</span>
+                    <span>Qualifications</span>
+                </a>
+                <a href="heures-couts.html">
+                    <span class="icon" aria-hidden="true">⏱️</span>
+                    <span>Heures & Coûts</span>
+                </a>
+                <a href="mouvements.html">
+                    <span class="icon" aria-hidden="true">🔄</span>
+                    <span>Mouvements</span>
+                </a>
+                <a href="absences.html">
+                    <span class="icon" aria-hidden="true">📅</span>
+                    <span>Absences</span>
+                </a>
+                <a href="productivite.html" class="active" aria-current="page">
+                    <span class="icon" aria-hidden="true">⚡</span>
+                    <span>Productivité</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="logo">INPACT</div>
+                <div class="header-center">
+                    <select aria-label="Sélection de l'entreprise">
+                        <option>SARL Tech Solutions</option>
+                    </select>
+                </div>
+                <div class="header-right">
+                    <button type="button" class="header-icon" aria-label="Notifications">🔔</button>
+                    <button type="button" class="header-icon" aria-label="Paramètres">⚙️</button>
+                    <button type="button" class="header-icon" aria-label="Mode sombre">🌙</button>
+                </div>
+            </header>
+
+    <section class="filters">
+        <div class="filters-content">
+            <div class="filter-group">
+                <label for="etablissementFilter">Établissement</label>
+                <select id="etablissementFilter">
+                    <option value="all" selected>3 Sélectionnés</option>
+                </select>
+            </div>
+            <div id="periodPickerContainer"></div>
+        </div>
+    </section>
+
+    <main class="container" id="main-content">
+        <!-- Breadcrumb -->
+        <div style="margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--text-muted);">
+            <a href="index.html" style="color: var(--primary); text-decoration: none;">Tableau de bord</a>
+            <span style="margin: 0 0.5rem;">›</span>
+            <span>Productivité</span>
+        </div>
+
+        <div class="page-header">
+            <h1>Productivité, CA & Ratio HCR</h1>
+        </div>
+
+        <!-- ═══ HERO : CA HT / Coût MO Brut / Marge brute ═══ -->
+        <div style="margin-bottom: 2rem; padding: 2rem; background: white; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; align-items: center;">
+                <div style="text-align: center;">
+                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">CA HT annuel</div>
+                    <div style="font-size: 2.4rem; font-weight: 700; color: #28a745;">4 850 000 €</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Coût MO Brut</div>
+                    <div style="font-size: 2.4rem; font-weight: 700; color: var(--dark);">1 434 900 €</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Marge brute MO</div>
+                    <div style="font-size: 2.4rem; font-weight: 700; color: #28a745;">3 415 100 €</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ 5 KPIs PRODUCTIVITÉ ═══ -->
+        <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; margin-bottom: 2rem;">
+            <div class="kpi-card">
+                <div class="kpi-label">MO % CA HT</div>
+                <div class="kpi-value" style="font-size: 1.8rem;">29,59%</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">CA HT / h payées</div>
+                <div class="kpi-value" style="font-size: 1.8rem;">58,02 €</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">CA HT / h réelles</div>
+                <div class="kpi-value" style="font-size: 1.8rem;">60,47 €</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">CA HT / ETP</div>
+                <div class="kpi-value" style="font-size: 1.8rem;">91 682 €</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Ratio net (après Fillon)</div>
+                <div class="kpi-value" style="font-size: 1.8rem;">27,74%</div>
+            </div>
+        </div>
+
+        <!-- ═══ POSITIONNEMENT HCR + ÉVOLUTION MENSUELLE ═══ -->
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-bottom: 2rem;">
+            <!-- Jauge ratio HCR -->
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>Positionnement HCR & Seuil de rentabilité</h2>
+                </div>
+                <div style="padding: 1.5rem;">
+                    <!-- Barre de référence HCR -->
+                    <div style="margin-bottom: 1.5rem;">
+                        <div style="display: flex; height: 40px; border-radius: 6px; overflow: hidden; font-size: 0.75rem; font-weight: 600; color: white;">
+                            <div style="width: 28%; background: #28a745; display: flex; align-items: center; justify-content: center;">≤28%</div>
+                            <div style="width: 7%; background: #4e9bf9; display: flex; align-items: center; justify-content: center;">28-30</div>
+                            <div style="width: 7%; background: #fd7e14; display: flex; align-items: center; justify-content: center;">30-32</div>
+                            <div style="width: 58%; background: #dc3545; display: flex; align-items: center; justify-content: center;">> 32%</div>
+                        </div>
+                        <!-- Marqueur position -->
+                        <div style="position: relative; margin-top: 0.5rem;">
+                            <div style="position: absolute; left: 29.59%; transform: translateX(-50%);">
+                                <div style="width: 2px; height: 20px; background: var(--dark); margin: 0 auto;"></div>
+                                <div style="font-size: 0.85rem; font-weight: 700; text-align: center; color: var(--dark);">29,59%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Légende -->
+                    <div style="margin-top: 3rem; margin-bottom: 1rem;">
+                        <table style="width: 100%; font-size: 0.82rem;">
+                            <tr><td style="padding: 0.35rem 0.5rem;"><span style="display:inline-block;width:12px;height:12px;background:#28a745;border-radius:2px;margin-right:0.5rem;"></span><strong>Excellent</strong></td><td class="number">≤ 28 %</td></tr>
+                            <tr><td style="padding: 0.35rem 0.5rem;"><span style="display:inline-block;width:12px;height:12px;background:#4e9bf9;border-radius:2px;margin-right:0.5rem;"></span><strong>Cible</strong></td><td class="number">28 – 30 %</td></tr>
+                            <tr><td style="padding: 0.35rem 0.5rem;"><span style="display:inline-block;width:12px;height:12px;background:#fd7e14;border-radius:2px;margin-right:0.5rem;"></span><strong>Vigilance</strong></td><td class="number">30 – 32 %</td></tr>
+                            <tr><td style="padding: 0.35rem 0.5rem;"><span style="display:inline-block;width:12px;height:12px;background:#dc3545;border-radius:2px;margin-right:0.5rem;"></span><strong>Alerte</strong></td><td class="number">> 32 %</td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MO%CAHT mensuel (courbe) -->
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>Évolution mensuelle par type (top 6)</h2>
+                </div>
+                <div style="height: 350px; padding: 1rem;">
+                    <canvas id="moRatioMensuelChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ CA HT vs Coût MO + Marge brute MO ═══ -->
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-bottom: 2rem;">
+            <!-- CA HT vs Coût MO mensuel -->
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>CA HT vs Coût MO</h2>
+                </div>
+                <div style="height: 350px; padding: 1rem;">
+                    <canvas id="caVsMoChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Marge brute MO mensuelle -->
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>Marge brute MO mensuelle</h2>
+                </div>
+                <div style="height: 350px; padding: 1rem;">
+                    <canvas id="margeBruteChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══ TABLEAU SYNTHÈSE PRODUCTIVITÉ MENSUEL ═══ -->
+        <div class="widget" style="margin-bottom: 2rem;">
+            <div class="widget-header">
+                <h2>Synthèse productivité</h2>
+            </div>
+            <div class="table-container">
+                <table id="prodMensuelTable">
+                    <thead>
+                        <tr>
+                            <th>Mois</th>
+                            <th class="number">CA HT</th>
+                            <th class="number">Coût MO brut</th>
+                            <th class="number">Fillon</th>
+                            <th class="number">Coût net</th>
+                            <th class="number">MO%CAHT brut</th>
+                            <th class="number" style="color: #28a745;">MO%CAHT net</th>
+                            <th class="number">Marge brute</th>
+                            <th class="number">Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody id="prodMensuelBody">
+                        <!-- Rempli par JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Lien vers le détail -->
+        <div style="text-align: center; margin: 2rem 0 1rem;">
+            <a href="productivite-detail.html" style="color: var(--primary); font-size: 0.9rem; font-weight: 500; text-decoration: none;">Voir le détail productivité par salarié →</a>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="period-picker.js"></script>
+    <script>
+        PeriodPicker.init('periodPickerContainer', function(range) {
+            // Données statiques pour le prototype — le picker est visuel uniquement
+        });
+    </script>
+    <script>
+        // ===== MO % CAHT mensuel (courbe + seuils) =====
+        (function() {
+            var moRatioMensuel = bdese2025.cahtMensuel.map(function(ca, i) {
+                return ca > 0 ? (bdese2025.coutGlobalMensuel[i] / ca * 100) : 0;
+            });
+            new Chart(document.getElementById('moRatioMensuelChart'), {
+                type: 'line',
+                data: {
+                    labels: bdese2025.moisLabelsShort,
+                    datasets: [
+                        {
+                            label: 'MO % CAHT',
+                            data: moRatioMensuel,
+                            borderColor: '#1a3351',
+                            backgroundColor: 'rgba(26, 51, 81, 0.1)',
+                            fill: true,
+                            tension: 0.3,
+                            pointRadius: 5,
+                            pointBackgroundColor: moRatioMensuel.map(function(v) {
+                                if (v <= 28) return '#28a745';
+                                if (v <= 30) return '#4e9bf9';
+                                if (v <= 32) return '#fd7e14';
+                                return '#dc3545';
+                            })
+                        },
+                        {
+                            label: 'Seuil cible (30%)',
+                            data: Array(12).fill(30),
+                            borderColor: '#dc3545',
+                            borderDash: [5, 5],
+                            borderWidth: 1.5,
+                            pointRadius: 0,
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { font: { size: 10 } } },
+                        tooltip: { callbacks: { label: function(ctx) { return ctx.dataset.label + ' : ' + ctx.raw.toFixed(2) + '%'; } } }
+                    },
+                    scales: {
+                        y: { min: 25, max: 40, grid: { color: '#f0f0f0' }, ticks: { callback: function(v) { return v + '%'; } } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        })();
+
+        // ===== CA HT vs Coût MO (barres groupées) =====
+        new Chart(document.getElementById('caVsMoChart'), {
+            type: 'bar',
+            data: {
+                labels: bdese2025.moisLabelsShort,
+                datasets: [
+                    {
+                        label: 'CA HT',
+                        data: bdese2025.cahtMensuel,
+                        backgroundColor: '#4e9bf9',
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Coût MO',
+                        data: bdese2025.coutGlobalMensuel,
+                        backgroundColor: '#1a3351',
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top', labels: { font: { size: 10 } } },
+                    tooltip: { callbacks: { label: function(ctx) { return ctx.dataset.label + ' : ' + formatEuro(ctx.raw); } } }
+                },
+                scales: {
+                    y: { beginAtZero: true, grid: { color: '#f0f0f0' }, ticks: { callback: function(v) { return (v/1000).toFixed(0) + 'k€'; } } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // ===== Marge brute MO mensuelle (barres) =====
+        (function() {
+            var margeMensuelle = bdese2025.cahtMensuel.map(function(ca, i) { return ca - bdese2025.coutGlobalMensuel[i]; });
+            new Chart(document.getElementById('margeBruteChart'), {
+                type: 'bar',
+                data: {
+                    labels: bdese2025.moisLabelsShort,
+                    datasets: [{
+                        label: 'Marge brute MO',
+                        data: margeMensuelle,
+                        backgroundColor: margeMensuelle.map(function(v) { return v >= 0 ? '#28a745' : '#dc3545'; }),
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { callbacks: { label: function(ctx) { return 'Marge : ' + formatEuro(ctx.raw); } } }
+                    },
+                    scales: {
+                        y: { grid: { color: '#f0f0f0' }, ticks: { callback: function(v) { return (v/1000).toFixed(0) + 'k€'; } } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        })();
+
+        // ===== Tableau productivité mensuelle (avec Fillon) =====
+        (function() {
+            var tbody = document.getElementById('prodMensuelBody');
+            var colors = { excellent: '#28a745', target: '#4e9bf9', warning: '#fd7e14', alert: '#dc3545' };
+            var labels = { excellent: 'Excellent', target: 'Cible', warning: 'Vigilance', alert: 'Alerte' };
+
+            var totalCa = 0, totalMo = 0, totalFillon = 0, totalMarge = 0;
+
+            var rows = bdese2025.moisLabels.map(function(mois, i) {
+                var ca = bdese2025.cahtMensuel[i];
+                var mo = bdese2025.coutGlobalMensuel[i];
+                var fillon = bdese2025.allegementFillonMensuel[i];
+                var coutNet = mo - fillon;
+                var ratioBrut = ca > 0 ? (mo / ca * 100) : 0;
+                var ratioNet = ca > 0 ? (coutNet / ca * 100) : 0;
+                var marge = ca - mo;
+                var statusNet = getRatioStatus(ratioNet);
+
+                totalCa += ca; totalMo += mo; totalFillon += fillon; totalMarge += marge;
+
+                return '<tr>' +
+                    '<td><strong>' + mois + '</strong></td>' +
+                    '<td class="number">' + formatEuro(ca) + '</td>' +
+                    '<td class="number">' + formatEuro(mo) + '</td>' +
+                    '<td class="number" style="color: #28a745;">' + formatEuro(fillon) + '</td>' +
+                    '<td class="number" style="font-weight: 600;">' + formatEuro(coutNet) + '</td>' +
+                    '<td class="number">' + ratioBrut.toFixed(2).replace('.', ',') + ' %</td>' +
+                    '<td class="number" style="font-weight: 600; color: ' + colors[statusNet] + ';">' + ratioNet.toFixed(2).replace('.', ',') + ' %</td>' +
+                    '<td class="number">' + formatEuro(marge) + '</td>' +
+                    '<td class="number"><span style="padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.72rem; font-weight: 600; color: white; background: ' + colors[statusNet] + ';">' + labels[statusNet] + '</span></td>' +
+                '</tr>';
+            }).join('');
+
+            // Ligne total
+            var totalCoutNet = totalMo - totalFillon;
+            var totalRatioBrut = totalCa > 0 ? (totalMo / totalCa * 100) : 0;
+            var totalRatioNet = totalCa > 0 ? (totalCoutNet / totalCa * 100) : 0;
+            var totalStatusNet = getRatioStatus(totalRatioNet);
+
+            rows += '<tr style="background: var(--bg-light); font-weight: 600;">' +
+                '<td><strong>TOTAL</strong></td>' +
+                '<td class="number">' + formatEuro(totalCa) + '</td>' +
+                '<td class="number">' + formatEuro(totalMo) + '</td>' +
+                '<td class="number" style="color: #28a745;">' + formatEuro(totalFillon) + '</td>' +
+                '<td class="number">' + formatEuro(totalCoutNet) + '</td>' +
+                '<td class="number">' + totalRatioBrut.toFixed(2).replace('.', ',') + ' %</td>' +
+                '<td class="number" style="color: ' + colors[totalStatusNet] + ';">' + totalRatioNet.toFixed(2).replace('.', ',') + ' %</td>' +
+                '<td class="number">' + formatEuro(totalMarge) + '</td>' +
+                '<td class="number"><span style="padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.72rem; font-weight: 600; color: white; background: ' + colors[totalStatusNet] + ';">' + labels[totalStatusNet] + '</span></td>' +
+            '</tr>';
+
+            tbody.innerHTML = rows;
+        })();
+    </script>
+        </div>
+    </div>
+</body>
+</html>

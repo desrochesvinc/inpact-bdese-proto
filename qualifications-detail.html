@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détail Qualifications | INPACT Plus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="Menu principal">
+            <div class="sidebar-user">
+                <div class="user-avatar" aria-hidden="true">👤</div>
+                <div class="user-info">
+                    <div class="user-name">Paul Laurent</div>
+                    <div class="user-id">ID:150001</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav" aria-label="Navigation principale">
+                <a href="index.html">
+                    <span class="icon" aria-hidden="true">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="salaries.html">
+                    <span class="icon" aria-hidden="true">👥</span>
+                    <span>Effectif</span>
+                </a>
+                <a href="qualifications.html" class="active" aria-current="page">
+                    <span class="icon" aria-hidden="true">🏷️</span>
+                    <span>Qualifications</span>
+                </a>
+                <a href="heures-couts.html">
+                    <span class="icon" aria-hidden="true">⏱️</span>
+                    <span>Heures & Coûts</span>
+                </a>
+                <a href="mouvements.html">
+                    <span class="icon" aria-hidden="true">🔄</span>
+                    <span>Mouvements</span>
+                </a>
+                <a href="absences.html">
+                    <span class="icon" aria-hidden="true">📅</span>
+                    <span>Absences</span>
+                </a>
+                <a href="productivite.html">
+                    <span class="icon" aria-hidden="true">⚡</span>
+                    <span>Productivité</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="logo">INPACT</div>
+                <div class="header-center">
+                    <select aria-label="Sélection de l'entreprise">
+                        <option>SARL Tech Solutions</option>
+                    </select>
+                </div>
+                <div class="header-right">
+                    <button type="button" class="header-icon" aria-label="Notifications">🔔</button>
+                    <button type="button" class="header-icon" aria-label="Paramètres">⚙️</button>
+                    <button type="button" class="header-icon" aria-label="Mode sombre">🌙</button>
+                </div>
+            </header>
+
+            <section class="filters">
+                <div class="filters-content">
+                    <div class="filter-group">
+                        <label for="etablissementFilter">Établissement</label>
+                        <select id="etablissementFilter">
+                            <option value="all" selected>3 Sélectionnés</option>
+                        </select>
+                    </div>
+                    <div id="periodPickerContainer"></div>
+                </div>
+            </section>
+
+            <main class="container">
+                <div style="margin-bottom: 1.5rem; color: var(--text-muted); font-size: 0.9rem;">
+                    <a href="index.html" style="color: var(--primary); text-decoration: none;">Tableau de bord</a>
+                    <span style="margin: 0 0.5rem;">›</span>
+                    <a href="qualifications.html" style="color: var(--primary); text-decoration: none;">Qualifications</a>
+                    <span style="margin: 0 0.5rem;">›</span>
+                    <span>Détail par salarié</span>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <a href="qualifications.html" style="color: var(--primary); text-decoration: none; font-weight: 500;">← Retour aux qualifications</a>
+                </div>
+
+                <div class="page-header">
+                    <h1>🏷️ Détail des qualifications par salarié</h1>
+                    <p>Données BDESE • Année 2025 • 51 salariés • 4 catégories CSP</p>
+                </div>
+
+                <div style="padding: 1rem 1.5rem; background: #e3f2fd; border-left: 4px solid var(--primary); border-radius: 6px; margin-bottom: 2rem;">
+                    <p style="margin: 0; color: #1565c0; font-size: 0.95rem;">
+                        <strong>💡 Instructions :</strong> Cliquez sur un salarié pour accéder à sa fiche complète. Les colonnes indiquent la catégorie CSP, la qualification, le sexe, le type de contrat et l'ancienneté.
+                    </p>
+                </div>
+
+                <div class="widget">
+                    <div class="widget-header">
+                        <h2>Liste des salariés par qualification</h2>
+                        <button class="btn btn-secondary btn-icon" onclick="exportToExcel('qualifications-detail')">📊</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Salarié</th>
+                                    <th>Catégorie CSP</th>
+                                    <th>Qualification</th>
+                                    <th>Sexe</th>
+                                    <th>Type contrat</th>
+                                    <th>Ancienneté</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11372'">
+                                    <td><strong>LEMELLE Franck</strong> <span style="color: var(--text-muted); font-size: 0.85rem;">(11372)</span></td>
+                                    <td><span style="padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; color: white; background: #4e9bf9;">Ouvriers</span></td>
+                                    <td>Ouvrier</td>
+                                    <td>H</td>
+                                    <td><span style="background: #28a745; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">CDI</span></td>
+                                    <td class="number">22 ans</td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11285'">
+                                    <td><strong>GARNIER Philippe</strong> <span style="color: var(--text-muted); font-size: 0.85rem;">(11285)</span></td>
+                                    <td><span style="padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; color: white; background: #fd7e14;">Cadres</span></td>
+                                    <td>Cadre</td>
+                                    <td>H</td>
+                                    <td><span style="background: #28a745; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">CDI</span></td>
+                                    <td class="number">18 ans</td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11302'">
+                                    <td><strong>MOREL Catherine</strong> <span style="color: var(--text-muted); font-size: 0.85rem;">(11302)</span></td>
+                                    <td><span style="padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; color: white; background: #fd7e14;">Cadres</span></td>
+                                    <td>Cadre</td>
+                                    <td>F</td>
+                                    <td><span style="background: #28a745; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">CDI</span></td>
+                                    <td class="number">15 ans</td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11315'">
+                                    <td><strong>DUBOIS Marc</strong> <span style="color: var(--text-muted); font-size: 0.85rem;">(11315)</span></td>
+                                    <td><span style="padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; color: white; background: #28a745;">Prof. intermédiaires</span></td>
+                                    <td>Prof. interm.</td>
+                                    <td>H</td>
+                                    <td><span style="background: #28a745; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">CDI</span></td>
+                                    <td class="number">12 ans</td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11290'">
+                                    <td><strong>PETIT Alain</strong> <span style="color: var(--text-muted); font-size: 0.85rem;">(11290)</span></td>
+                                    <td><span style="padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; color: white; background: #4e9bf9;">Ouvriers</span></td>
+                                    <td>Ouvrier qualifié</td>
+                                    <td>H</td>
+                                    <td><span style="background: #28a745; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">CDI</span></td>
+                                    <td class="number">20 ans</td>
+                                </tr>
+                                <!-- Ligne de séparation -->
+                                <tr style="background: var(--bg-light);">
+                                    <td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                                        <em>... 46 autres salariés ...</em>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tfoot style="background: var(--bg-light); font-weight: 700;">
+                                <tr>
+                                    <td colspan="4">TOTAL</td>
+                                    <td>50 CDI / 1 CDD</td>
+                                    <td class="number">—</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button class="btn btn-secondary" onclick="exportToExcel('qualifications')">📥 Export Excel</button>
+                    <button class="btn btn-secondary" onclick="window.print()">🖨️ Imprimer</button>
+                </div>
+            </main>
+
+            <script src="script.js"></script>
+            <script src="period-picker.js"></script>
+            <script>
+                PeriodPicker.init('periodPickerContainer', function(range) {
+                    // Données statiques pour le prototype — le picker est visuel uniquement
+                });
+            </script>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heures & Coûts | INPACT Plus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .sidebar-section-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            padding: 1rem 1rem 0.25rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-to-content">Aller au contenu principal</a>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="Menu principal">
+            <div class="sidebar-user">
+                <div class="user-avatar" aria-hidden="true">👤</div>
+                <div class="user-info">
+                    <div class="user-name">Paul Laurent</div>
+                    <div class="user-id">ID:150001</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav" aria-label="Navigation principale">
+                <a href="index.html">
+                    <span class="icon" aria-hidden="true">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="salaries.html">
+                    <span class="icon" aria-hidden="true">👥</span>
+                    <span>Effectif</span>
+                </a>
+                <a href="qualifications.html">
+                    <span class="icon" aria-hidden="true">🏷️</span>
+                    <span>Qualifications</span>
+                </a>
+                <a href="heures-couts.html" class="active" aria-current="page">
+                    <span class="icon" aria-hidden="true">⏱️</span>
+                    <span>Heures & Coûts</span>
+                </a>
+                <a href="mouvements.html">
+                    <span class="icon" aria-hidden="true">🔄</span>
+                    <span>Mouvements</span>
+                </a>
+                <a href="absences.html">
+                    <span class="icon" aria-hidden="true">📅</span>
+                    <span>Absences</span>
+                </a>
+                <a href="productivite.html">
+                    <span class="icon" aria-hidden="true">⚡</span>
+                    <span>Productivité</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="logo">INPACT</div>
+                <div class="header-center">
+                    <select aria-label="Sélection de l'entreprise">
+                        <option>SARL Tech Solutions</option>
+                    </select>
+                </div>
+                <div class="header-right">
+                    <button type="button" class="header-icon" aria-label="Notifications">🔔</button>
+                    <button type="button" class="header-icon" aria-label="Paramètres">⚙️</button>
+                    <button type="button" class="header-icon" aria-label="Mode sombre">🌙</button>
+                </div>
+            </header>
+
+    <section class="filters">
+        <div class="filters-content">
+            <div class="filter-group">
+                <label for="etablissementFilter">Établissement</label>
+                <select id="etablissementFilter">
+                    <option value="all" selected>3 Sélectionnés</option>
+                </select>
+            </div>
+            <div id="periodPickerContainer"></div>
+        </div>
+    </section>
+
+    <main class="container" id="main-content">
+        <!-- Breadcrumb -->
+        <div style="margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--text-muted);">
+            <a href="index.html" style="color: var(--primary); text-decoration: none;">Tableau de bord</a>
+            <span style="margin: 0 0.5rem;">›</span>
+            <span>Heures & Coûts</span>
+        </div>
+
+        <div class="page-header">
+            <h1>Heures & Coûts</h1>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════
+             SECTION 1 — COÛT GLOBAL
+             ═══════════════════════════════════════════════════════════ -->
+
+        <!-- KPIs coût global -->
+        <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+            <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                💰 Coût Global
+                <span style="font-size: 0.75rem; font-weight: 400; color: var(--text-muted);">(Brut + Charges patronales + Primes + HS + Compléments)</span>
+            </h2>
+            <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem;">
+                <div class="kpi-card" style="border-left: 4px solid var(--dark);">
+                    <div class="kpi-value" style="font-size: 1.6rem;">1 434 900 €</div>
+                    <div class="kpi-label">Coût Global Total</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value" style="font-size: 1.3rem;">1 134 900 €</div>
+                    <div class="kpi-label">Salaire brut</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value" style="font-size: 1.3rem;">204 282 €</div>
+                    <div class="kpi-label">Charges patronales</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value" style="font-size: 1.3rem;">56 745 €</div>
+                    <div class="kpi-label">Primes</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value" style="font-size: 1.3rem;">18 200 €</div>
+                    <div class="kpi-label">Heures supplémentaires</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value" style="font-size: 1.3rem;">20 773 €</div>
+                    <div class="kpi-label">Compléments de paie</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Courbe coût global mensuel -->
+        <div class="widget" style="margin-bottom: 2rem;">
+            <div class="widget-header">
+                <h2>Évolution mensuelle du coût global</h2>
+            </div>
+            <div style="height: 350px; padding: 1rem;">
+                <canvas id="coutGlobalMensuelChart"></canvas>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════
+             SECTION 2 — HEURES (payées / réelles / pointées)
+             ═══════════════════════════════════════════════════════════ -->
+
+        <!-- 3 KPIs heures + taux horaires -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem;">
+            <div class="kpi-card" style="border-left: 4px solid #4e9bf9;">
+                <div class="kpi-value" style="font-size: 1.5rem;">83 573 h</div>
+                <div class="kpi-label">Heures payées</div>
+                <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border);">
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">Taux horaire</div>
+                    <div style="font-size: 1.3rem; font-weight: 700; color: #4e9bf9;">17,17 €/h</div>
+                </div>
+            </div>
+            <div class="kpi-card" style="border-left: 4px solid #28a745;">
+                <div class="kpi-value" style="font-size: 1.5rem;">80 210 h</div>
+                <div class="kpi-label">Heures réelles</div>
+                <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border);">
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">Taux horaire</div>
+                    <div style="font-size: 1.3rem; font-weight: 700; color: #28a745;">17,89 €/h</div>
+                </div>
+            </div>
+            <div class="kpi-card" style="border-left: 4px solid #fd7e14;">
+                <div class="kpi-value" style="font-size: 1.5rem;">78 645 h</div>
+                <div class="kpi-label">Heures pointées</div>
+                <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border);">
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">Taux horaire</div>
+                    <div style="font-size: 1.3rem; font-weight: 700; color: #fd7e14;">18,24 €/h</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Graphiques heures + taux horaires -->
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-bottom: 2rem;">
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>Taux horaire moyen par CSP (€/h)</h2>
+                </div>
+                <div style="height: 350px; padding: 1rem;">
+                    <canvas id="heures3TypesChart"></canvas>
+                </div>
+            </div>
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>Temps plein / partiel par CSP</h2>
+                </div>
+                <div style="height: 350px; padding: 1rem;">
+                    <canvas id="tauxHorairesChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Classement taux horaire par salarié -->
+        <div class="widget" style="margin-bottom: 2rem;">
+            <div class="widget-header">
+                <h2>Classement taux horaire — Top 10 salariés</h2>
+            </div>
+            <div class="table-container">
+                <table id="classementTauxTable">
+                    <thead>
+                        <tr>
+                            <th>Matricule</th>
+                            <th>Nom Prénom</th>
+                            <th>Qualification</th>
+                            <th class="number">Coût Global</th>
+                            <th class="number">H. payées</th>
+                            <th class="number">Taux €/h payées</th>
+                            <th class="number">H. réelles</th>
+                            <th class="number">Taux €/h réelles</th>
+                            <th class="number">H. pointées</th>
+                            <th class="number">Taux €/h pointées</th>
+                        </tr>
+                    </thead>
+                    <tbody id="classementTauxBody">
+                        <!-- Rempli par JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════
+             SECTION 3 — HC & HS
+             ═══════════════════════════════════════════════════════════ -->
+
+        <!-- Tableau HC/HS 6 catégories -->
+        <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+            <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                ⏱️ Heures complémentaires & supplémentaires
+                <span style="font-size: 0.75rem; font-weight: 400; color: var(--text-muted);">(Détail des 6 catégories — Fichier Serge)</span>
+            </h2>
+            <div class="table-container">
+                <table id="hcHsDetailTable">
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th class="number">Heures</th>
+                            <th class="number">Montant</th>
+                            <th class="number">% total heures payées</th>
+                        </tr>
+                    </thead>
+                    <tbody id="hcHsDetailBody">
+                        <!-- Rempli par JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Graphiques HC vs HS -->
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-bottom: 2rem;">
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>H. complémentaires vs supplémentaires (mensuel)</h2>
+                </div>
+                <div style="height: 350px; padding: 1rem;">
+                    <canvas id="hcVsHsChart"></canvas>
+                </div>
+            </div>
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>Montants HC vs HS (mensuel, €)</h2>
+                </div>
+                <div style="height: 350px; padding: 1rem;">
+                    <canvas id="hcVsHsMontantChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════
+             SECTION 4 — ALLÈGEMENT FILLON
+             ═══════════════════════════════════════════════════════════ -->
+
+        <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+            <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                🏛️ Allègement Fillon (réduction générale cotisations patronales)
+                <span style="font-size: 0.75rem; font-weight: 400; color: var(--text-muted);">Impact des HS sur les allègements</span>
+            </h2>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+                <div class="kpi-card" style="border-left: 4px solid #28a745;">
+                    <div class="kpi-value" style="font-size: 1.5rem; color: #28a745;">89 420 €</div>
+                    <div class="kpi-label">Allègement Fillon annuel</div>
+                </div>
+                <div class="kpi-card" style="border-left: 4px solid #dc3545;">
+                    <div class="kpi-value" style="font-size: 1.5rem; color: #dc3545;">-3 480 €</div>
+                    <div class="kpi-label">Perte Fillon estimée (HS)</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value" style="font-size: 1.5rem;">6,23%</div>
+                    <div class="kpi-label">Fillon / Coût Global</div>
+                </div>
+                <div class="kpi-card" style="border-left: 4px solid #4e9bf9;">
+                    <div class="kpi-value" style="font-size: 1.5rem;">1 345 480 €</div>
+                    <div class="kpi-label">Coût net MO (après Fillon)</div>
+                </div>
+            </div>
+
+            <!-- Alerte HS / Fillon -->
+            <div style="padding: 1rem 1.5rem; background: #ffe5e5; border-left: 4px solid #dc3545; border-radius: 6px; margin-bottom: 1.5rem;">
+                <p style="margin: 0; color: #c62828; line-height: 1.6;">
+                    <strong>⚠️ Alerte :</strong> 3 salariés ont un volume d'HS qui fait perdre une partie de l'allègement Fillon.
+                    Les HS excessives augmentent la rémunération au-delà de 1,6 SMIC, réduisant le coefficient Fillon.
+                    <strong>Perte estimée : 3 480 € sur l'année.</strong>
+                    Envisagez des avenants contractuels pour augmenter le volume horaire de base.
+                </p>
+            </div>
+        </div>
+
+        <!-- Graphiques Fillon -->
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-bottom: 2rem;">
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>Allègement Fillon — Évolution mensuelle</h2>
+                </div>
+                <div style="height: 350px; padding: 1rem;">
+                    <canvas id="fillonMensuelChart"></canvas>
+                </div>
+            </div>
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>Impact HS sur Fillon (corrélation)</h2>
+                </div>
+                <div style="height: 350px; padding: 1rem;">
+                    <canvas id="fillonImpactHSChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tableau Fillon par salarié -->
+        <div class="widget" style="margin-bottom: 2rem;">
+            <div class="widget-header">
+                <h2>Détail Fillon par salarié — Top 10</h2>
+            </div>
+            <div class="table-container">
+                <table id="fillonSalarieTable">
+                    <thead>
+                        <tr>
+                            <th>Matricule</th>
+                            <th>Nom Prénom</th>
+                            <th>Qualification</th>
+                            <th class="number">Fillon annuel</th>
+                            <th class="number">H. supp.</th>
+                            <th class="number">Perte Fillon (HS)</th>
+                            <th class="number">Alerte</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fillonSalarieBody">
+                        <!-- Rempli par JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════
+             SECTION 5 — SOUS-EMPLOIS
+             ═══════════════════════════════════════════════════════════ -->
+
+        <div style="margin: 3rem 0 2rem; padding-top: 2rem; border-top: 2px solid var(--border);">
+            <div class="page-header" style="margin: 0;">
+                <h2 style="font-size: 1.3rem;">⚠️ Sous-emplois (mauvaise planification)</h2>
+                <p>Salariés payés sur plus d'heures qu'ils n'en ont pointé — Delta = Heures payées − Heures pointées</p>
+            </div>
+        </div>
+
+        <!-- KPI sous-emploi -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem;">
+            <div class="kpi-card" style="border-left: 4px solid var(--warning);">
+                <div class="kpi-value" style="color: var(--warning);">4 928 h</div>
+                <div class="kpi-label">Delta sous-emploi total (annuel)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value" id="sousEmploiCount">—</div>
+                <div class="kpi-label">Salariés concernés</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value" id="sousEmploiDeltaMoyen">—</div>
+                <div class="kpi-label">Delta moyen / salarié</div>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-bottom: 2rem;">
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>Top 10 — Delta sous-emploi (heures)</h2>
+                </div>
+                <div style="height: 320px; padding: 1rem;">
+                    <canvas id="sousEmploiBarChart"></canvas>
+                </div>
+            </div>
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>Répartition du volume de sous-emploi</h2>
+                </div>
+                <div style="height: 320px; padding: 1rem;">
+                    <canvas id="sousEmploiPieChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tableau sous-emploi -->
+        <div class="widget" style="margin-bottom: 2rem;">
+            <div class="widget-header">
+                <h2>Détail sous-emplois par salarié (Δ > 0)</h2>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Matricule</th>
+                            <th>Nom Prénom</th>
+                            <th>Qualification</th>
+                            <th class="number">H. payées</th>
+                            <th class="number">H. pointées</th>
+                            <th class="number">Delta (h)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sousEmploiBody">
+                        <!-- Rempli par JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════
+             SECTION 6 — COMPLÉMENTS
+             ═══════════════════════════════════════════════════════════ -->
+
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-bottom: 2rem;">
+            <!-- Temps plein / partiel -->
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>Temps plein / Temps partiel</h2>
+                </div>
+                <div style="height: 300px; padding: 1rem;">
+                    <canvas id="tempsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Renvoi Absences -->
+            <div class="widget">
+                <div class="widget-header">
+                    <h2>Absentéisme</h2>
+                </div>
+                <div style="padding: 1.25rem;">
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1rem;">
+                        <div style="text-align: center; padding: 1rem; background: var(--bg-light); border-radius: 8px;">
+                            <div style="font-size: 1.8rem; font-weight: 700; color: var(--warning);">8,81%</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted);">Taux moyen annuel</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: var(--bg-light); border-radius: 8px;">
+                            <div style="font-size: 1.8rem; font-weight: 700; color: var(--danger);">1 185 j</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted);">Jours d'absence</div>
+                        </div>
+                    </div>
+                    <a href="absences.html" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem; background: #fff8e1; border-radius: 8px; color: #856404; text-decoration: none; font-size: 0.85rem; font-weight: 600;">
+                        📅 Voir l'analyse détaillée des absences
+                        <span style="font-size: 1rem;">→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lien vers le détail -->
+        <div style="text-align: center; margin: 2rem 0 1rem;">
+            <a href="heures-couts-detail.html" style="color: var(--primary); font-size: 0.9rem; font-weight: 500; text-decoration: none;">Voir le détail heures & coûts par salarié →</a>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="period-picker.js"></script>
+    <script>
+        PeriodPicker.init('periodPickerContainer', function(range) {
+            // Données statiques pour le prototype — le picker est visuel uniquement
+        });
+    </script>
+    <script>
+        // ═══════════════════════════════════════════════════════════
+        // SECTION 1 — COÛT GLOBAL
+        // ═══════════════════════════════════════════════════════════
+
+        // Courbe coût global mensuel
+        new Chart(document.getElementById('coutGlobalMensuelChart'), {
+            type: 'line',
+            data: {
+                labels: bdese2025.moisLabelsShort,
+                datasets: [{
+                    label: 'Coût global',
+                    data: bdese2025.coutGlobalMensuel,
+                    borderColor: '#1a3351',
+                    backgroundColor: 'rgba(26, 51, 81, 0.1)',
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: 5,
+                    pointBackgroundColor: '#1a3351'
+                },
+                {
+                    label: 'Moyenne (119 575 €)',
+                    data: Array(12).fill(1434900 / 12),
+                    borderColor: '#dc3545',
+                    borderDash: [5, 5],
+                    borderWidth: 1.5,
+                    pointRadius: 0,
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top', labels: { font: { size: 11 } } },
+                    tooltip: {
+                        callbacks: {
+                            label: function(ctx) { return ctx.dataset.label + ' : ' + formatEuro(ctx.raw); }
+                        }
+                    }
+                },
+                scales: {
+                    y: { grid: { color: '#f0f0f0' },
+                         ticks: { callback: function(v) { return (v / 1000).toFixed(0) + ' k€'; } } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // ═══════════════════════════════════════════════════════════
+        // SECTION 2 — HEURES
+        // ═══════════════════════════════════════════════════════════
+
+        // Taux horaire moyen par CSP (barres groupées H. payées / H. réelles / H. pointées)
+        new Chart(document.getElementById('heures3TypesChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Cadres', 'Prof. interm.', 'Employés', 'Ouvriers'],
+                datasets: [
+                    { label: 'Heures payées', data: [22.01, 18.63, 13.85, 14.17], backgroundColor: '#4e9bf9', borderRadius: 4 },
+                    { label: 'Heures réelles', data: [23.10, 19.80, 14.50, 15.00], backgroundColor: '#28a745', borderRadius: 4 },
+                    { label: 'Heures pointées', data: [22.65, 19.52, 14.22, 14.82], backgroundColor: '#fd7e14', borderRadius: 4 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top', labels: { font: { size: 11 } } },
+                    tooltip: {
+                        callbacks: {
+                            label: function(ctx) { return ctx.dataset.label + ' : ' + ctx.raw.toFixed(2).replace('.', ',') + ' €/h'; }
+                        }
+                    }
+                },
+                scales: {
+                    y: { beginAtZero: true, grid: { color: '#f0f0f0' },
+                         ticks: { callback: function(v) { return v + ' €'; } } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Temps plein / partiel par CSP (courbes CG/H mensuelles)
+        new Chart(document.getElementById('tauxHorairesChart'), {
+            type: 'line',
+            data: {
+                labels: bdese2025.moisLabelsShort,
+                datasets: [
+                    {
+                        label: 'CG / H. payées',
+                        data: bdese2025.tauxHorairePayeesMensuel,
+                        borderColor: '#4e9bf9',
+                        backgroundColor: 'rgba(78, 155, 249, 0.1)',
+                        fill: false,
+                        tension: 0.3,
+                        pointRadius: 4
+                    },
+                    {
+                        label: 'CG / H. réelles',
+                        data: bdese2025.tauxHoraireReellesMensuel,
+                        borderColor: '#28a745',
+                        fill: false,
+                        tension: 0.3,
+                        pointRadius: 4
+                    },
+                    {
+                        label: 'CG / H. pointées',
+                        data: bdese2025.tauxHorairePointeesMensuel,
+                        borderColor: '#fd7e14',
+                        fill: false,
+                        tension: 0.3,
+                        pointRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top', labels: { font: { size: 11 } } },
+                    tooltip: {
+                        callbacks: {
+                            label: function(ctx) { return ctx.dataset.label + ' : ' + ctx.raw.toFixed(2).replace('.', ',') + ' €/h'; }
+                        }
+                    }
+                },
+                scales: {
+                    y: { grid: { color: '#f0f0f0' },
+                         ticks: { callback: function(v) { return v.toFixed(0) + ' €'; } } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Classement taux horaire Top 10 salariés
+        (function() {
+            var tbody = document.getElementById('classementTauxBody');
+            var sorted = bdese2025.top10Salaries.slice().sort(function(a, b) {
+                return (b.coutGlobal / b.heuresPayees) - (a.coutGlobal / a.heuresPayees);
+            });
+            tbody.innerHTML = sorted.map(function(s) {
+                var txPay = (s.coutGlobal / s.heuresPayees).toFixed(2).replace('.', ',');
+                var txReel = (s.coutGlobal / s.heuresReelles).toFixed(2).replace('.', ',');
+                var txPoint = (s.coutGlobal / s.heuresPointees).toFixed(2).replace('.', ',');
+                return '<tr>' +
+                    '<td>' + s.matricule + '</td>' +
+                    '<td><strong>' + s.nom + ' ' + s.prenom + '</strong></td>' +
+                    '<td>' + s.qualification + '</td>' +
+                    '<td class="number">' + formatEuro(s.coutGlobal) + '</td>' +
+                    '<td class="number">' + formatNumber(s.heuresPayees) + ' h</td>' +
+                    '<td class="number" style="color: #4e9bf9; font-weight: 600;">' + txPay + ' €</td>' +
+                    '<td class="number">' + formatNumber(s.heuresReelles) + ' h</td>' +
+                    '<td class="number" style="color: #28a745; font-weight: 600;">' + txReel + ' €</td>' +
+                    '<td class="number">' + formatNumber(s.heuresPointees) + ' h</td>' +
+                    '<td class="number" style="color: #fd7e14; font-weight: 600;">' + txPoint + ' €</td>' +
+                '</tr>';
+            }).join('');
+        })();
+
+        // ═══════════════════════════════════════════════════════════
+        // SECTION 3 — HC & HS
+        // ═══════════════════════════════════════════════════════════
+
+        // Tableau HC / HS détaillé (6 catégories)
+        (function() {
+            var hc = bdese2025.heuresComplementaires;
+            var hs = bdese2025.heuresSupplementaires;
+            var totalHP = bdese2025.heuresPayees;
+            var tbody = document.getElementById('hcHsDetailBody');
+
+            var rows = [
+                { type: 'hc', label: hc.base.label,       heures: hc.base.total,       montant: hc.base.montant,       color: '#6f42c1' },
+                { type: 'hc', label: hc.majorees10.label,  heures: hc.majorees10.total,  montant: hc.majorees10.montant,  color: '#6f42c1' },
+                { type: 'hc', label: hc.majorees25.label,  heures: hc.majorees25.total,  montant: hc.majorees25.montant,  color: '#6f42c1' },
+                { type: 'hs', label: hs.majorees25.label,  heures: hs.majorees25.total,  montant: hs.majorees25.montant,  color: '#dc3545' },
+                { type: 'hs', label: hs.majorees50.label,  heures: hs.majorees50.total,  montant: hs.majorees50.montant,  color: '#dc3545' },
+                { type: 'hs', label: hs.majorees100.label, heures: hs.majorees100.total, montant: hs.majorees100.montant, color: '#dc3545' }
+            ];
+
+            var totalHC_h = bdese2025.totalHeuresComplementaires;
+            var totalHC_m = bdese2025.totalMontantComplementaires;
+            var totalHS_h = bdese2025.totalHeuresSupplementaires;
+            var totalHS_m = bdese2025.totalMontantSupplementaires;
+
+            tbody.innerHTML = rows.map(function(r) {
+                var pct = (r.heures / totalHP * 100).toFixed(2).replace('.', ',');
+                return '<tr>' +
+                    '<td><span style="color:' + r.color + '; font-weight: 600;">' + r.label + '</span></td>' +
+                    '<td class="number">' + formatNumber(r.heures) + ' h</td>' +
+                    '<td class="number">' + formatEuro(r.montant) + '</td>' +
+                    '<td class="number">' + pct + ' %</td>' +
+                '</tr>';
+            }).join('') +
+            '<tr style="background: #f3e8ff; font-weight: 700;">' +
+                '<td style="color: #6f42c1;">TOTAL H. COMPLÉMENTAIRES</td>' +
+                '<td class="number">' + formatNumber(totalHC_h) + ' h</td>' +
+                '<td class="number">' + formatEuro(totalHC_m) + '</td>' +
+                '<td class="number">' + (totalHC_h / totalHP * 100).toFixed(2).replace('.', ',') + ' %</td>' +
+            '</tr>' +
+            '<tr style="background: #ffe5e5; font-weight: 700;">' +
+                '<td style="color: #dc3545;">TOTAL H. SUPPLÉMENTAIRES</td>' +
+                '<td class="number">' + formatNumber(totalHS_h) + ' h</td>' +
+                '<td class="number">' + formatEuro(totalHS_m) + '</td>' +
+                '<td class="number">' + (totalHS_h / totalHP * 100).toFixed(2).replace('.', ',') + ' %</td>' +
+            '</tr>' +
+            '<tr style="background: var(--bg-light); font-weight: 700;">' +
+                '<td>TOTAL GÉNÉRAL HC + HS</td>' +
+                '<td class="number">' + formatNumber(totalHC_h + totalHS_h) + ' h</td>' +
+                '<td class="number">' + formatEuro(totalHC_m + totalHS_m) + '</td>' +
+                '<td class="number">' + ((totalHC_h + totalHS_h) / totalHP * 100).toFixed(2).replace('.', ',') + ' %</td>' +
+            '</tr>';
+        })();
+
+        // HC vs HS mensuel (barres empilées)
+        new Chart(document.getElementById('hcVsHsChart'), {
+            type: 'bar',
+            data: {
+                labels: bdese2025.moisLabelsShort,
+                datasets: [
+                    {
+                        label: 'H. complémentaires',
+                        data: bdese2025.heuresCompMensuelles,
+                        backgroundColor: '#6f42c1',
+                        borderRadius: 2
+                    },
+                    {
+                        label: 'H. supplémentaires',
+                        data: bdese2025.heuresSuppMensuelles,
+                        backgroundColor: '#dc3545',
+                        borderRadius: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top', labels: { font: { size: 11 } } },
+                    tooltip: { callbacks: { label: function(ctx) { return ctx.dataset.label + ' : ' + formatNumber(ctx.raw) + ' h'; } } }
+                },
+                scales: {
+                    x: { stacked: true, grid: { display: false } },
+                    y: { stacked: true, beginAtZero: true, grid: { color: '#f0f0f0' }, ticks: { callback: function(v) { return v + ' h'; } } }
+                }
+            }
+        });
+
+        // Montants HC vs HS mensuel
+        new Chart(document.getElementById('hcVsHsMontantChart'), {
+            type: 'bar',
+            data: {
+                labels: bdese2025.moisLabelsShort,
+                datasets: [
+                    {
+                        label: 'Montant HC (€)',
+                        data: bdese2025.montantCompMensuels,
+                        backgroundColor: '#6f42c1',
+                        borderRadius: 2
+                    },
+                    {
+                        label: 'Montant HS (€)',
+                        data: bdese2025.montantSuppMensuels,
+                        backgroundColor: '#dc3545',
+                        borderRadius: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top', labels: { font: { size: 11 } } },
+                    tooltip: { callbacks: { label: function(ctx) { return ctx.dataset.label + ' : ' + formatEuro(ctx.raw); } } }
+                },
+                scales: {
+                    x: { stacked: true, grid: { display: false } },
+                    y: { stacked: true, beginAtZero: true, grid: { color: '#f0f0f0' }, ticks: { callback: function(v) { return (v/1000).toFixed(1) + 'k€'; } } }
+                }
+            }
+        });
+
+        // ═══════════════════════════════════════════════════════════
+        // SECTION 4 — FILLON
+        // ═══════════════════════════════════════════════════════════
+
+        // Fillon mensuel
+        new Chart(document.getElementById('fillonMensuelChart'), {
+            type: 'line',
+            data: {
+                labels: bdese2025.moisLabelsShort,
+                datasets: [
+                    {
+                        label: 'Allègement Fillon (€)',
+                        data: bdese2025.allegementFillon.mensuel,
+                        borderColor: '#28a745',
+                        backgroundColor: 'rgba(40, 167, 69, 0.1)',
+                        fill: true,
+                        tension: 0.3,
+                        pointRadius: 5,
+                        pointBackgroundColor: '#28a745'
+                    },
+                    {
+                        label: 'Perte Fillon HS (€)',
+                        data: bdese2025.allegementFillon.perteMensuelle,
+                        borderColor: '#dc3545',
+                        backgroundColor: 'rgba(220, 53, 69, 0.15)',
+                        fill: true,
+                        tension: 0.3,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#dc3545',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Moyenne Fillon (7 452 €/mois)',
+                        data: Array(12).fill(89420 / 12),
+                        borderColor: '#1a3351',
+                        borderDash: [5, 5],
+                        borderWidth: 1.5,
+                        pointRadius: 0,
+                        fill: false
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top', labels: { font: { size: 10 } } },
+                    tooltip: { callbacks: { label: function(ctx) { return ctx.dataset.label + ' : ' + formatEuro(ctx.raw); } } }
+                },
+                scales: {
+                    y: { beginAtZero: true, grid: { color: '#f0f0f0' }, ticks: { callback: function(v) { return (v/1000).toFixed(1) + 'k€'; } } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Impact HS sur Fillon (corrélation)
+        new Chart(document.getElementById('fillonImpactHSChart'), {
+            type: 'bar',
+            data: {
+                labels: bdese2025.moisLabelsShort,
+                datasets: [
+                    {
+                        type: 'bar',
+                        label: 'Allègement Fillon (€)',
+                        data: bdese2025.allegementFillon.mensuel,
+                        backgroundColor: 'rgba(40, 167, 69, 0.7)',
+                        borderRadius: 4,
+                        yAxisID: 'y'
+                    },
+                    {
+                        type: 'line',
+                        label: 'H. supplémentaires (h)',
+                        data: bdese2025.heuresSuppMensuelles,
+                        borderColor: '#dc3545',
+                        backgroundColor: 'rgba(220, 53, 69, 0.1)',
+                        fill: false,
+                        tension: 0.3,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#dc3545',
+                        borderWidth: 2,
+                        yAxisID: 'y1'
+                    },
+                    {
+                        type: 'line',
+                        label: 'Perte Fillon (€)',
+                        data: bdese2025.allegementFillon.perteMensuelle,
+                        borderColor: '#fd7e14',
+                        borderDash: [4, 4],
+                        fill: false,
+                        tension: 0.3,
+                        pointRadius: 3,
+                        borderWidth: 2,
+                        yAxisID: 'y'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { position: 'top', labels: { font: { size: 10 } } },
+                    tooltip: {
+                        callbacks: {
+                            label: function(ctx) {
+                                if (ctx.datasetIndex === 1) return ctx.dataset.label + ' : ' + formatNumber(ctx.raw) + ' h';
+                                return ctx.dataset.label + ' : ' + formatEuro(ctx.raw);
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: { type: 'linear', display: true, position: 'left', title: { display: true, text: 'Montant (€)' }, grid: { color: '#f0f0f0' }, ticks: { callback: function(v) { return (v/1000).toFixed(1) + 'k€'; } } },
+                    y1: { type: 'linear', display: true, position: 'right', title: { display: true, text: 'Heures supp.' }, grid: { drawOnChartArea: false }, ticks: { callback: function(v) { return v + 'h'; } } }
+                }
+            }
+        });
+
+        // Tableau Fillon par salarié
+        (function() {
+            var tbody = document.getElementById('fillonSalarieBody');
+            var salaries = bdese2025.fillonParSalarie;
+            tbody.innerHTML = salaries.map(function(s) {
+                var alerteBadge = s.alerteHS
+                    ? '<span style="background: #dc3545; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">⚠️ HS excessives</span>'
+                    : '<span style="background: #28a745; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">OK</span>';
+                return '<tr>' +
+                    '<td>' + s.matricule + '</td>' +
+                    '<td><strong>' + s.nom + ' ' + s.prenom + '</strong></td>' +
+                    '<td>' + s.qualification + '</td>' +
+                    '<td class="number" style="color: #28a745; font-weight: 600;">' + formatEuro(s.fillonAnnuel) + '</td>' +
+                    '<td class="number">' + formatNumber(s.heuresSup) + ' h</td>' +
+                    '<td class="number" style="color: #dc3545; font-weight: 600;">-' + formatEuro(s.perteHS) + '</td>' +
+                    '<td class="number">' + alerteBadge + '</td>' +
+                '</tr>';
+            }).join('');
+        })();
+
+        // ═══════════════════════════════════════════════════════════
+        // SECTION 5 — SOUS-EMPLOIS
+        // ═══════════════════════════════════════════════════════════
+
+        (function() {
+            var salaries = bdese2025.sousEmploiSalaries.slice().sort(function(a, b) { return b.delta - a.delta; });
+            var count = salaries.length;
+            var totalDelta = salaries.reduce(function(sum, s) { return sum + s.delta; }, 0);
+            var deltaMoyen = (totalDelta / count).toFixed(1).replace('.', ',');
+
+            document.getElementById('sousEmploiCount').textContent = count + ' salariés';
+            document.getElementById('sousEmploiDeltaMoyen').textContent = deltaMoyen + ' h';
+
+            new Chart(document.getElementById('sousEmploiBarChart'), {
+                type: 'bar',
+                data: {
+                    labels: salaries.map(function(s) { return s.nom + ' ' + s.prenom.charAt(0) + '.'; }),
+                    datasets: [{
+                        label: 'Delta (heures)',
+                        data: salaries.map(function(s) { return s.delta; }),
+                        backgroundColor: salaries.map(function(s) {
+                            if (s.delta >= 100) return '#dc3545';
+                            if (s.delta >= 60) return '#fd7e14';
+                            return '#eab308';
+                        }),
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(ctx) { return 'Δ = ' + formatNumber(ctx.raw) + ' h'; }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { beginAtZero: true, grid: { color: '#f0f0f0' },
+                             ticks: { callback: function(v) { return v + ' h'; } } },
+                        y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+                    }
+                }
+            });
+
+            var parQualif = {};
+            salaries.forEach(function(s) {
+                if (!parQualif[s.qualification]) parQualif[s.qualification] = 0;
+                parQualif[s.qualification] += s.delta;
+            });
+            var qualifLabels = Object.keys(parQualif);
+            var qualifData = qualifLabels.map(function(q) { return parQualif[q]; });
+            var pieColors = ['#4e9bf9', '#28a745', '#fd7e14', '#dc3545', '#6f42c1', '#eab308'];
+
+            new Chart(document.getElementById('sousEmploiPieChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: qualifLabels.map(function(q, i) { return q + ' (' + qualifData[i].toFixed(0) + ' h)'; }),
+                    datasets: [{
+                        data: qualifData,
+                        backgroundColor: pieColors.slice(0, qualifLabels.length)
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right', labels: { font: { size: 11 }, padding: 10 } },
+                        tooltip: {
+                            callbacks: {
+                                label: function(ctx) {
+                                    var total = ctx.dataset.data.reduce(function(a, b) { return a + b; }, 0);
+                                    var pct = ((ctx.parsed / total) * 100).toFixed(1);
+                                    return ctx.label + ' — ' + pct + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            var tbody = document.getElementById('sousEmploiBody');
+            tbody.innerHTML = salaries.map(function(s) {
+                var badgeColor = s.delta >= 100 ? '#dc3545' : (s.delta >= 60 ? '#fd7e14' : '#eab308');
+                return '<tr>' +
+                    '<td>' + s.matricule + '</td>' +
+                    '<td><strong>' + s.nom + ' ' + s.prenom + '</strong></td>' +
+                    '<td>' + s.qualification + '</td>' +
+                    '<td class="number">' + formatNumber(s.heuresPayees) + ' h</td>' +
+                    '<td class="number">' + formatNumber(s.heuresPointees) + ' h</td>' +
+                    '<td class="number"><span style="background:' + badgeColor + '; color: white; padding: 2px 8px; border-radius: 12px; font-weight: 600;">+' + formatNumber(s.delta) + ' h</span></td>' +
+                '</tr>';
+            }).join('');
+        })();
+
+        // ═══════════════════════════════════════════════════════════
+        // SECTION 6 — COMPLÉMENTS
+        // ═══════════════════════════════════════════════════════════
+
+        // Temps plein / Temps partiel (doughnut)
+        new Chart(document.getElementById('tempsChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Temps plein (47)', 'Temps partiel (4)'],
+                datasets: [{
+                    data: [47, 4],
+                    backgroundColor: ['#4e9bf9', '#fd7e14']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'right', labels: { font: { size: 12 }, padding: 12 } },
+                    tooltip: {
+                        callbacks: {
+                            label: function(ctx) {
+                                var total = ctx.dataset.data.reduce(function(a, b) { return a + b; }, 0);
+                                return ctx.label + ' — ' + ((ctx.parsed / total) * 100).toFixed(1) + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Main d'Œuvre | INPACT Plus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .dashboard-kpi {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .dashboard-kpi-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+        .dashboard-kpi-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .badge-variation {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+        .badge-success {
+            background: #d1f4e0;
+            color: #0d894f;
+        }
+        .badge-danger {
+            background: #ffe5e5;
+            color: #c62828;
+        }
+        .badge-neutral {
+            background: #e8e8e8;
+            color: #555;
+        }
+        .dashboard-widget {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .dashboard-widget:hover {
+            box-shadow: 0 4px 12px rgba(78, 155, 249, 0.2);
+            transform: translateY(-2px);
+        }
+        .widget-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .widget-kpis {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+        .widget-kpi {
+            flex: 1;
+        }
+        .widget-kpi-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+        .widget-kpi-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        .widget-chart {
+            flex: 1;
+            min-height: 180px;
+            position: relative;
+        }
+        /* Sidebar navigation complète */
+        .sidebar-nav a {
+            position: relative;
+        }
+        .sidebar-section-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            padding: 1rem 1rem 0.25rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-to-content">Aller au contenu principal</a>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="Menu principal">
+            <div class="sidebar-user">
+                <div class="user-avatar" aria-hidden="true">👤</div>
+                <div class="user-info">
+                    <div class="user-name">Paul Laurent</div>
+                    <div class="user-id">ID:150001</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav" aria-label="Navigation principale">
+                <a href="index.html" class="active" aria-current="page">
+                    <span class="icon" aria-hidden="true">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="salaries.html">
+                    <span class="icon" aria-hidden="true">👥</span>
+                    <span>Effectif</span>
+                </a>
+                <a href="qualifications.html">
+                    <span class="icon" aria-hidden="true">🏷️</span>
+                    <span>Qualifications</span>
+                </a>
+                <a href="heures-couts.html">
+                    <span class="icon" aria-hidden="true">⏱️</span>
+                    <span>Heures & Coûts</span>
+                </a>
+                <a href="mouvements.html">
+                    <span class="icon" aria-hidden="true">🔄</span>
+                    <span>Mouvements</span>
+                </a>
+                <a href="absences.html">
+                    <span class="icon" aria-hidden="true">📅</span>
+                    <span>Absences</span>
+                </a>
+                <a href="productivite.html">
+                    <span class="icon" aria-hidden="true">⚡</span>
+                    <span>Productivité</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="logo">INPACT</div>
+                <div class="header-center">
+                    <select aria-label="Sélection de l'entreprise">
+                        <option>SARL Tech Solutions</option>
+                    </select>
+                </div>
+                <div class="header-right">
+                    <button type="button" class="header-icon" aria-label="Notifications">🔔</button>
+                    <button type="button" class="header-icon" aria-label="Paramètres">⚙️</button>
+                    <button type="button" class="header-icon" aria-label="Mode sombre">🌙</button>
+                </div>
+            </header>
+
+    <!-- Filtres -->
+    <section class="filters">
+        <div class="filters-content" style="flex-wrap: wrap; gap: 1rem; align-items: center;">
+            <div class="filter-group">
+                <label for="etablissementFilter">Établissement</label>
+                <select id="etablissementFilter">
+                    <option value="all" selected>3 Sélectionnés</option>
+                </select>
+            </div>
+
+            <!-- Sélecteur de période -->
+            <div class="period-picker" id="periodPickerA">
+                <button type="button" class="period-picker-btn" onclick="togglePeriodPicker(event, 'A')">
+                    <span class="period-picker-icon">📅</span>
+                    <span class="period-picker-label" id="periodLabelA">Jan 25 - Déc 25</span>
+                    <span class="period-picker-chevron">▾</span>
+                </button>
+                <div class="period-picker-popover" id="periodPopoverA">
+                    <div class="pp-layout">
+                        <!-- Panneau gauche : Raccourcis prédéfinis -->
+                        <div class="pp-presets">
+                            <button type="button" class="pp-preset-item" data-preset="ytd" onclick="ppSelectPreset('ytd')">Depuis le début de l'année</button>
+                            <button type="button" class="pp-preset-item active" data-preset="12m" onclick="ppSelectPreset('12m')">12 derniers mois</button>
+                            <button type="button" class="pp-preset-item" data-preset="curMonth" onclick="ppSelectPreset('curMonth')">Mois en cours</button>
+                            <button type="button" class="pp-preset-item" data-preset="lastMonth" onclick="ppSelectPreset('lastMonth')">Mois dernier</button>
+                            <button type="button" class="pp-preset-item" data-preset="curQ" onclick="ppSelectPreset('curQ')">Trimestre en cours</button>
+                            <button type="button" class="pp-preset-item" data-preset="lastQ" onclick="ppSelectPreset('lastQ')">Trimestre dernier</button>
+                            <button type="button" class="pp-preset-item" data-preset="lastYear" onclick="ppSelectPreset('lastYear')">L'année dernière</button>
+                            <button type="button" class="pp-preset-item" data-preset="custom" onclick="ppSelectPreset('custom')">Période personnalisée</button>
+                        </div>
+                        <!-- Panneau droite : Saisie dates manuelles -->
+                        <div class="pp-dates-panel">
+                            <div class="pp-date-row">
+                                <div class="pp-date-field">
+                                    <label>De</label>
+                                    <div class="pp-date-input-wrap">
+                                        <input type="text" class="pp-date-input" id="ppDateFrom" placeholder="JJ/MM/AAAA" maxlength="10">
+                                        <span class="pp-date-icon">📅</span>
+                                    </div>
+                                </div>
+                                <span class="pp-date-separator">→</span>
+                                <div class="pp-date-field">
+                                    <label>À</label>
+                                    <div class="pp-date-input-wrap">
+                                        <input type="text" class="pp-date-input" id="ppDateTo" placeholder="JJ/MM/AAAA" maxlength="10">
+                                        <span class="pp-date-icon">📅</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Comparaison — pleine largeur -->
+                    <div class="pp-compare-toggle">
+                        <label class="pp-compare-label">
+                            <input type="checkbox" class="pp-compare-checkbox" id="ppCompareCheckbox" onchange="ppToggleCompare()">
+                            <span>Comparer avec une autre période</span>
+                        </label>
+                    </div>
+                    <div class="pp-compare-section" id="ppCompareSection" style="display:none;">
+                        <div class="pp-date-row">
+                            <div class="pp-date-field">
+                                <label>De</label>
+                                <div class="pp-date-input-wrap pp-compare-wrap">
+                                    <input type="text" class="pp-date-input" id="ppDateFromB" placeholder="JJ/MM/AAAA" maxlength="10">
+                                    <span class="pp-date-icon">📅</span>
+                                </div>
+                            </div>
+                            <span class="pp-date-separator">→</span>
+                            <div class="pp-date-field">
+                                <label>À</label>
+                                <div class="pp-date-input-wrap pp-compare-wrap">
+                                    <input type="text" class="pp-date-input" id="ppDateToB" placeholder="JJ/MM/AAAA" maxlength="10">
+                                    <span class="pp-date-icon">📅</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Boutons d'action -->
+                    <div class="pp-actions">
+                        <button type="button" class="pp-btn-cancel" onclick="ppCancel()">Annuler</button>
+                        <button type="button" class="pp-btn-apply" onclick="ppApply()">Appliquer</button>
+                    </div>
+                    <!-- Selects cachés pour compatibilité -->
+                    <select id="dashPeriodeDebut" style="display:none;"></select>
+                    <select id="dashPeriodeFin" style="display:none;"></select>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" style="margin-left: auto;">Importer</button>
+        </div>
+    </section>
+
+    <!-- Container principal -->
+    <main class="container" id="main-content">
+        <div class="page-header">
+            <h1>Tableau de Main d'Œuvre</h1>
+            <p>Données BDESE • Année 2025</p>
+        </div>
+
+        <!-- ===== INDICATEURS CLÉS BRIEF (page 22) ===== -->
+        <!-- Ligne 1 : Coût Global + CA HT + MO%CAHT avec badge HCR -->
+        <div id="heroBanner" style="background: linear-gradient(135deg, #1a3351 0%, #2a5580 100%); padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(26,51,81,0.3); margin-bottom: 1rem; color: white;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2 id="heroTitle" style="font-size: 1.1rem; font-weight: 600; margin: 0; color: white;">Indicateurs clés</h2>
+                <span style="font-size: 0.75rem; opacity: 0.7;">Coût Global = Brut + Charges + Primes + HS + Compléments</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;">
+                <div style="background: rgba(255,255,255,0.12); padding: 1.25rem; border-radius: 8px; border-left: 4px solid #eab308;">
+                    <div style="font-size: 0.8rem; opacity: 0.8; margin-bottom: 0.25rem;">Primes totales</div>
+                    <div id="heroKpiCoutGlobal" style="font-size: 1.8rem; font-weight: 700;">1 434 900,00 € <span class="badge-variation badge-success" style="font-size: 0.7rem;">+2,1%</span></div>
+                    <div id="heroKpiProvCP" style="font-size: 0.75rem; opacity: 0.7; margin-top: 0.25rem;">dont prov. CP : 119 574,00 €</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.12); padding: 1.25rem; border-radius: 8px; border-left: 4px solid #28a745;">
+                    <div style="font-size: 0.8rem; opacity: 0.8; margin-bottom: 0.25rem;">CA HT</div>
+                    <div id="heroKpiCaht" style="font-size: 1.8rem; font-weight: 700;">4 750 000,00 € <span class="badge-variation badge-success" style="font-size: 0.7rem;">+2,1%</span></div>
+                    <div id="heroKpiMargeBrute" style="font-size: 0.75rem; opacity: 0.7; margin-top: 0.25rem;">Marge brute MO : 3 315 100,00€</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.12); padding: 1.25rem; border-radius: 8px; border-left: 4px solid #eab308;">
+                    <div style="font-size: 0.8rem; opacity: 0.8; margin-bottom: 0.25rem;">MO % CA HT (ratio HCR)</div>
+                    <div id="heroKpiRatioHcr" style="font-size: 1.8rem; font-weight: 700;">
+                        30,21 %
+                        <span class="badge-variation badge-danger" style="font-size: 0.7rem;">+16,8%</span>
+                    </div>
+                    <div style="font-size: 0.75rem; opacity: 0.7; margin-top: 0.25rem;">Cible HCR : 28-30% | Seuil CA : 4 783 000 €</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.12); padding: 1.25rem; border-radius: 8px; border-left: 4px solid #28a745;">
+                    <div style="font-size: 0.8rem; opacity: 0.8; margin-bottom: 0.25rem;">Allègement Fillon</div>
+                    <div id="heroKpiFillon" style="font-size: 1.8rem; font-weight: 700;">89 420,00 € <span class="badge-variation badge-success" style="font-size: 0.7rem;">+2,1%</span></div>
+                    <div id="heroKpiFillonDetail" style="font-size: 0.75rem; opacity: 0.7; margin-top: 0.25rem;">Perte HS : <span style="color: #ff6b6b;">-3 480,00 €</span> | Coût net : 1 345 480,00 €</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6 widgets en grille 3x2 -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+
+            <!-- Widget 1: Effectif -->
+            <a href="salaries.html" class="dashboard-widget" aria-label="Effectif - 51 total, CDI 50, CDD 1">
+                <div class="widget-title">
+                    Effectif
+                    <button type="button" class="btn btn-secondary btn-icon" aria-label="Options Effectif" onclick="event.stopPropagation(); event.preventDefault();">⋯</button>
+                </div>
+                <div class="widget-kpis">
+                    <div class="widget-kpi">
+                        <div class="widget-kpi-label">Effectif total</div>
+                        <div class="widget-kpi-value">51</div>
+                    </div>
+                    <div class="widget-kpi">
+                        <div class="widget-kpi-label">CDI</div>
+                        <div class="widget-kpi-value">50</div>
+                    </div>
+                    <div class="widget-kpi">
+                        <div class="widget-kpi-label">CDD</div>
+                        <div class="widget-kpi-value">1</div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 0.5rem; font-size: 0.85rem; color: var(--text-muted);">Répartition par CSP</div>
+                <div class="widget-chart">
+                    <canvas id="salariesChart" aria-label="Graphique en anneau : Répartition par catégorie socioprofessionnelle" role="img"></canvas>
+                </div>
+            </a>
+
+            <!-- Widget 2: Qualifications / CSP -->
+            <a href="qualifications.html" class="dashboard-widget" aria-label="Qualifications - 4 catégories socioprofessionnelles">
+                <div class="widget-title">
+                    Qualifications
+                    <button type="button" class="btn btn-secondary btn-icon" aria-label="Options Qualifications" onclick="event.stopPropagation(); event.preventDefault();">⋯</button>
+                </div>
+                <div class="widget-kpis">
+                    <div class="widget-kpi">
+                        <div class="widget-kpi-label">Catégories CSP</div>
+                        <div class="widget-kpi-value">4</div>
+                    </div>
+                    <div class="widget-kpi">
+                        <div class="widget-kpi-label">Effectif permanent</div>
+                        <div class="widget-kpi-value">46</div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 0.5rem; font-size: 0.85rem; color: var(--text-muted);">Répartition par sexe et type contrat</div>
+                <div class="widget-chart">
+                    <canvas id="qualifChart" aria-label="Graphique en barres : Répartition Femmes/Hommes par type de contrat" role="img"></canvas>
+                </div>
+            </a>
+
+            <!-- Widget 3: Heures & Coûts — 3 types d'heures (brief A2) -->
+            <a href="heures-couts.html" class="dashboard-widget" aria-label="Heures & Coûts - 3 types d'heures payées/réelles/pointées">
+                <div class="widget-title">
+                    Heures & Coûts
+                    <button type="button" class="btn btn-secondary btn-icon" aria-label="Options Heures & Coûts" onclick="event.stopPropagation(); event.preventDefault();">⋯</button>
+                </div>
+                <div class="widget-kpis">
+                    <div class="widget-kpi">
+                        <div class="widget-kpi-label" style="color: #4e9bf9;">H. payées</div>
+                        <div class="widget-kpi-value" id="wHeuresPayees" style="font-size: 1.2rem;">83 573h</div>
+                    </div>
+                    <div class="widget-kpi">
+                        <div class="widget-kpi-label" style="color: #28a745;">H. réelles</div>
+                        <div class="widget-kpi-value" id="wHeuresReelles" style="font-size: 1.2rem;">80 210h</div>
+                    </div>
+                    <div class="widget-kpi">
+                        <div class="widget-kpi-label" style="color: #fd7e14;">H. pointées</div>
+                        <div class="widget-kpi-value" id="wHeuresPointees" style="font-size: 1.2rem;">78 645h</div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 0.5rem; font-size: 0.85rem; color: var(--text-muted);">Heures payées vs réelles vs pointées (mensuel)</div>
+                <div class="widget-chart">
+                    <canvas id="heuresChart" aria-label="Graphique : 3 types d'heures mensuelles" role="img"></canvas>
+                </div>
+            </a>
+
+            <!-- Widget 4: Mouvements -->
+            <a href="mouvements.html" class="dashboard-widget" aria-label="Mouvements - 1 embauche, 4 départs, turnover 7,8%">
+                <div class="widget-title">
+                    Mouvements
+                    <button type="button" class="btn btn-secondary btn-icon" aria-label="Options Mouvements" onclick="event.stopPropagation(); event.preventDefault();">⋯</button>
+                </div>
+                <div class="widget-kpis">
+                    <div class="widget-kpi">
+                        <div class="widget-kpi-label">Embauches</div>
+                        <div class="widget-kpi-value" id="wMvEmbauches">1</div>
+                    </div>
+                    <div class="widget-kpi">
+                        <div class="widget-kpi-label">Départs</div>
+                        <div class="widget-kpi-value" id="wMvDeparts">4</div>
+                    </div>
+                    <div class="widget-kpi">
+                        <div class="widget-kpi-label">Turnover</div>
+                        <div class="widget-kpi-value" id="wMvTurnover">7,8%</div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 0.5rem; font-size: 0.85rem; color: var(--text-muted);">Effectifs mensuels 2025</div>
+                <div class="widget-chart">
+                    <canvas id="mouvementsChart" aria-label="Graphique linéaire : Effectifs mensuels 2025" role="img"></canvas>
+                </div>
+            </a>
+
+            <!-- Widget 5: Absences -->
+            <a href="absences.html" class="dashboard-widget" aria-label="Absences - 1085 jours total, taux moyen 8,8%">
+                <div class="widget-title">
+                    Absences
+                    <button type="button" class="btn btn-secondary btn-icon" aria-label="Options Absences" onclick="event.stopPropagation(); event.preventDefault();">⋯</button>
+                </div>
+                <div class="widget-kpis">
+                    <div class="widget-kpi">
+                        <div class="widget-kpi-label">Jours d'absence</div>
+                        <div class="widget-kpi-value" id="wAbsJours">1 085 j</div>
+                    </div>
+                    <div class="widget-kpi">
+                        <div class="widget-kpi-label">Taux moyen</div>
+                        <div class="widget-kpi-value" id="wAbsTaux">8,8%</div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 0.5rem; font-size: 0.85rem; color: var(--text-muted);">Taux d'absentéisme mensuel 2025</div>
+                <div class="widget-chart">
+                    <canvas id="absencesChart" aria-label="Graphique combiné : Taux d'absentéisme mensuel 2025" role="img"></canvas>
+                </div>
+            </a>
+
+            <!-- Widget 6: Productivité / CA HT (brief E1 + F1) -->
+            <a href="productivite.html" class="dashboard-widget" aria-label="Productivité - CA HT vs Coût MO, ratio HCR">
+                <div class="widget-title">
+                    Productivité
+                    <button type="button" class="btn btn-secondary btn-icon" aria-label="Options Productivité" onclick="event.stopPropagation(); event.preventDefault();">⋯</button>
+                </div>
+                <div class="widget-kpis">
+                    <div class="widget-kpi">
+                        <div class="widget-kpi-label">MO%CAHT</div>
+                        <div class="widget-kpi-value" id="wProdRatio" style="font-size: 1.2rem; color: #28a745;">30,21%</div>
+                    </div>
+                    <div class="widget-kpi">
+                        <div class="widget-kpi-label">CAHT/h payées</div>
+                        <div class="widget-kpi-value" id="wProdCahtH" style="font-size: 1.2rem;">56,84€</div>
+                    </div>
+                    <div class="widget-kpi">
+                        <div class="widget-kpi-label">Marge MO</div>
+                        <div class="widget-kpi-value" id="wProdMarge" style="font-size: 1.2rem;">3,32M€</div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 0.5rem; font-size: 0.85rem; color: var(--text-muted);">CA HT vs Coût MO (mensuel)</div>
+                <div class="widget-chart">
+                    <canvas id="productiviteChart" aria-label="Graphique : CA HT vs Coût MO mensuels" role="img"></canvas>
+                </div>
+            </a>
+
+        </div>
+
+
+
+    </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // ===== DONNÉES BDESE 2025 =====
+        var chartSalaries, chartQualif, chartHeures, chartMouvements, chartAbsences, chartProductivite;
+
+        // Chart 1: Salariés - Répartition CSP (doughnut)
+        chartSalaries = new Chart(document.getElementById('salariesChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Ouvriers', 'Prof. intermédiaires', 'Cadres', 'Employés'],
+                datasets: [{
+                    data: [39, 6, 5, 1],
+                    backgroundColor: ['#4e9bf9', '#28a745', '#fd7e14', '#6f42c1']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: { font: { size: 11 }, padding: 8 }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                var total = context.dataset.data.reduce(function(a, b) { return a + b; }, 0);
+                                var pct = ((context.parsed / total) * 100).toFixed(1);
+                                return context.label + ': ' + context.parsed + ' (' + pct + '%)';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Chart 2: Qualifications - Femmes/Hommes par type contrat (bar groupé)
+        chartQualif = new Chart(document.getElementById('qualifChart'), {
+            type: 'bar',
+            data: {
+                labels: ['CDI', 'CDD'],
+                datasets: [
+                    {
+                        label: 'Femmes',
+                        data: [3, 0],
+                        backgroundColor: '#e74c8b',
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Hommes',
+                        data: [47, 1],
+                        backgroundColor: '#4e9bf9',
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { font: { size: 11 } }
+                    }
+                },
+                scales: {
+                    y: { beginAtZero: true, grid: { color: '#f0f0f0' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Chart 3: Heures & Coûts — 3 types d'heures mensuelles (brief A2)
+        chartHeures = new Chart(document.getElementById('heuresChart'), {
+            type: 'bar',
+            data: {
+                labels: bdese2025.moisLabelsShort,
+                datasets: [
+                    { label: 'Payées', data: bdese2025.heuresPayeesMensuelles, backgroundColor: '#4e9bf9', borderRadius: 3 },
+                    { label: 'Réelles', data: bdese2025.heuresReellesMensuelles, backgroundColor: '#28a745', borderRadius: 3 },
+                    { label: 'Pointées', data: bdese2025.heuresPointeesMensuelles, backgroundColor: '#fd7e14', borderRadius: 3 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top', labels: { font: { size: 10 }, boxWidth: 10 } },
+                    tooltip: { callbacks: { label: function(ctx) { return ctx.dataset.label + ' : ' + formatNumber(ctx.raw) + ' h'; } } }
+                },
+                scales: {
+                    y: { beginAtZero: false, grid: { color: '#f0f0f0' }, ticks: { callback: function(v) { return (v/1000).toFixed(1) + 'k'; }, font: { size: 9 } } },
+                    x: { grid: { display: false }, ticks: { font: { size: 9 } } }
+                }
+            }
+        });
+
+        // Chart 4: Mouvements — effectifs mensuels 2025 (line)
+        chartMouvements = new Chart(document.getElementById('mouvementsChart'), {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Jun', 'Jul', 'Aoû', 'Sep', 'Oct', 'Nov', 'Déc'],
+                datasets: [{
+                    label: 'Effectif',
+                    data: [54, 54, 54, 54, 53, 53, 53, 54, 53, 51, 51, 51],
+                    borderColor: '#4e9bf9',
+                    backgroundColor: 'rgba(78, 155, 249, 0.1)',
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#4e9bf9'
+                },
+                {
+                    label: 'Moyenne (52,9)',
+                    data: [52.9, 52.9, 52.9, 52.9, 52.9, 52.9, 52.9, 52.9, 52.9, 52.9, 52.9, 52.9],
+                    borderColor: '#dc3545',
+                    borderDash: [5, 5],
+                    borderWidth: 1.5,
+                    pointRadius: 0,
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { font: { size: 11 } }
+                    }
+                },
+                scales: {
+                    y: { min: 48, max: 56, grid: { color: '#f0f0f0' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Chart 5: Absences - Taux absentéisme mensuel (bar + line combo)
+        chartAbsences = new Chart(document.getElementById('absencesChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Jun', 'Jul', 'Aoû', 'Sep', 'Oct', 'Nov', 'Déc'],
+                datasets: [
+                    {
+                        type: 'bar',
+                        label: 'Taux absentéisme (%)',
+                        data: [7.48, 9.39, 10.77, 11.75, 11.18, 11.89, 4.48, 4.79, 9.37, 9.46, 7.28, 7.86],
+                        backgroundColor: function(context) {
+                            var value = context.dataset.data[context.dataIndex];
+                            if (value > 10) return '#dc3545';
+                            if (value > 8) return '#fd7e14';
+                            return '#28a745';
+                        },
+                        borderRadius: 4
+                    },
+                    {
+                        type: 'line',
+                        label: 'Moyenne (8,8%)',
+                        data: [8.81, 8.81, 8.81, 8.81, 8.81, 8.81, 8.81, 8.81, 8.81, 8.81, 8.81, 8.81],
+                        borderColor: '#1a3351',
+                        borderDash: [5, 5],
+                        borderWidth: 1.5,
+                        pointRadius: 0,
+                        fill: false
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { font: { size: 10 } }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.parsed.y + '%';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: { beginAtZero: true, max: 14, grid: { color: '#f0f0f0' },
+                        ticks: { callback: function(v) { return v + '%'; } }
+                    },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Chart 6: Productivité — CA HT vs Coût MO (brief E1)
+        chartProductivite = new Chart(document.getElementById('productiviteChart'), {
+            type: 'bar',
+            data: {
+                labels: bdese2025.moisLabelsShort,
+                datasets: [
+                    {
+                        label: 'CA HT (k€)',
+                        data: bdese2025.cahtMensuel.map(function(v) { return v / 1000; }),
+                        backgroundColor: 'rgba(40, 167, 69, 0.7)',
+                        borderRadius: 3
+                    },
+                    {
+                        label: 'Coût MO (k€)',
+                        data: bdese2025.coutGlobalMensuel.map(function(v) { return v / 1000; }),
+                        backgroundColor: 'rgba(220, 53, 69, 0.7)',
+                        borderRadius: 3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top', labels: { font: { size: 10 }, boxWidth: 10 } },
+                    tooltip: { callbacks: { label: function(ctx) { return ctx.dataset.label + ' : ' + ctx.raw.toFixed(0) + ' k€'; } } }
+                },
+                scales: {
+                    y: { beginAtZero: true, grid: { color: '#f0f0f0' }, ticks: { callback: function(v) { return v + 'k€'; }, font: { size: 9 } } },
+                    x: { grid: { display: false }, ticks: { font: { size: 9 } } }
+                }
+            }
+        });
+
+
+        // ===== SÉLECTION MULTI-MOIS & COMPARAISON — DASHBOARD =====
+
+        // Générer la liste des options mois/année pour les dropdowns
+        var dashAllPeriods = [];
+        ['2023', '2024', '2025'].forEach(function(y) {
+            for (var m = 0; m < 12; m++) {
+                dashAllPeriods.push({ annee: y, mois: m, value: y + '-' + m, label: bdese2025.moisLabels[m] + ' ' + y, short: bdese2025.moisLabelsShort[m] + ' ' + y.slice(-2) });
+            }
+        });
+
+        // Remplir tous les selects de plage (début/fin pour A et B)
+        function dashFillPeriodSelects() {
+            ['dashPeriodeDebut', 'dashPeriodeFin'].forEach(function(id) {
+                var sel = document.getElementById(id);
+                sel.innerHTML = dashAllPeriods.map(function(p) {
+                    return '<option value="' + p.value + '">' + p.label + '</option>';
+                }).join('');
+            });
+            // Par défaut : Année 2025
+            document.getElementById('dashPeriodeDebut').value = '2025-0';
+            document.getElementById('dashPeriodeFin').value = '2025-11';
+        }
+
+        // ===== PERIOD PICKER — NOUVEAU SÉLECTEUR =====
+
+        var moisCourts = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'];
+
+        // Preset actuellement sélectionné
+        var ppCurrentPreset = '12m';
+        var ppCompareActive = false;
+        var ppBStartYear = '2024', ppBStartMonth = 0, ppBEndYear = '2024', ppBEndMonth = 11;
+
+        // Ouvrir/fermer le popover
+        function togglePeriodPicker(event, side) {
+            event.stopPropagation();
+            var popover = document.getElementById('periodPopoverA');
+            var btn = popover.parentElement.querySelector('.period-picker-btn');
+            var isOpen = popover.classList.contains('open');
+
+            closeAllPopovers();
+
+            if (!isOpen) {
+                popover.classList.add('open');
+                btn.classList.add('open');
+                // Remplir les champs date avec la période actuelle
+                ppSyncDateInputs();
+            }
+        }
+
+        function closeAllPopovers() {
+            document.querySelectorAll('.period-picker-popover').forEach(function(p) {
+                p.classList.remove('open');
+            });
+            document.querySelectorAll('.period-picker-btn').forEach(function(b) {
+                b.classList.remove('open');
+            });
+        }
+
+        // Clic en dehors → fermer
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.period-picker')) {
+                closeAllPopovers();
+            }
+        });
+
+        function dashParsePeriod(val) {
+            var parts = val.split('-');
+            return { annee: parts[0], mois: parseInt(parts[1]) };
+        }
+
+        // Parse une plage à partir de 2 selects (début + fin)
+        function dashParseRange(debutId, finId) {
+            var d = dashParsePeriod(document.getElementById(debutId).value);
+            var f = dashParsePeriod(document.getElementById(finId).value);
+            return { anneeDebut: d.annee, moisDebut: d.mois, anneeFin: f.annee, moisFin: f.mois };
+        }
+
+        // Validation : début <= fin (auto-swap si nécessaire)
+        function dashValidateRange(debutId, finId) {
+            var d = dashParsePeriod(document.getElementById(debutId).value);
+            var f = dashParsePeriod(document.getElementById(finId).value);
+            var startVal = parseInt(d.annee) * 12 + d.mois;
+            var endVal = parseInt(f.annee) * 12 + f.mois;
+            if (endVal < startVal) {
+                var tmp = document.getElementById(debutId).value;
+                document.getElementById(debutId).value = document.getElementById(finId).value;
+                document.getElementById(finId).value = tmp;
+            }
+        }
+
+        // Calculer la plage pour un preset donné
+        // On simule "aujourd'hui" = Janvier 2025 (dernières données)
+        function ppPresetToRange(preset) {
+            var now = { annee: '2025', mois: 0 }; // Janvier 2025 comme référence
+            var startY, startM, endY, endM;
+
+            if (preset === 'ytd') {
+                // Depuis le début de l'année en cours
+                startY = '2025'; startM = 0;
+                endY = '2025'; endM = 11;
+            } else if (preset === '12m') {
+                // 12 derniers mois
+                startY = '2025'; startM = 0;
+                endY = '2025'; endM = 11;
+            } else if (preset === 'curMonth') {
+                // Mois en cours (dernier mois disponible)
+                startY = '2025'; startM = 11;
+                endY = '2025'; endM = 11;
+            } else if (preset === 'lastMonth') {
+                // Mois dernier
+                startY = '2025'; startM = 10;
+                endY = '2025'; endM = 10;
+            } else if (preset === 'curQ') {
+                // Trimestre en cours (T4 2025)
+                startY = '2025'; startM = 9;
+                endY = '2025'; endM = 11;
+            } else if (preset === 'lastQ') {
+                // Trimestre dernier (T3 2025)
+                startY = '2025'; startM = 6;
+                endY = '2025'; endM = 8;
+            } else if (preset === 'lastYear') {
+                // L'année dernière
+                startY = '2024'; startM = 0;
+                endY = '2024'; endM = 11;
+            } else {
+                // custom — ne rien changer
+                return null;
+            }
+            return { anneeDebut: startY, moisDebut: startM, anneeFin: endY, moisFin: endM };
+        }
+
+        // Sélection d'un preset
+        function ppSelectPreset(preset) {
+            ppCurrentPreset = preset;
+
+            // Highlight visuel
+            document.querySelectorAll('.pp-preset-item').forEach(function(btn) {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-preset') === preset) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Calculer la plage et remplir les inputs
+            var range = ppPresetToRange(preset);
+            if (range) {
+                var fromStr = '01/' + String(range.moisDebut + 1).padStart(2, '0') + '/' + range.anneeDebut;
+                var lastDay = new Date(parseInt(range.anneeFin), range.moisFin + 1, 0).getDate();
+                var toStr = String(lastDay).padStart(2, '0') + '/' + String(range.moisFin + 1).padStart(2, '0') + '/' + range.anneeFin;
+                document.getElementById('ppDateFrom').value = fromStr;
+                document.getElementById('ppDateTo').value = toStr;
+                // Mettre à jour selects cachés pour que ppSuggestCompareRange fonctionne
+                document.getElementById('dashPeriodeDebut').value = range.anneeDebut + '-' + range.moisDebut;
+                document.getElementById('dashPeriodeFin').value = range.anneeFin + '-' + range.moisFin;
+                // Refresh compare suggestion si actif
+                if (document.getElementById('ppCompareCheckbox').checked) {
+                    ppSuggestCompareRange();
+                    ppSyncCompareDateInputs();
+                }
+            }
+            // Si custom, on ne change pas les inputs — l'utilisateur les modifie
+        }
+
+        // Sync les date inputs depuis les selects cachés (à l'ouverture)
+        function ppSyncDateInputs() {
+            var range = dashParseRange('dashPeriodeDebut', 'dashPeriodeFin');
+            var fromStr = '01/' + String(range.moisDebut + 1).padStart(2, '0') + '/' + range.anneeDebut;
+            var lastDay = new Date(parseInt(range.anneeFin), range.moisFin + 1, 0).getDate();
+            var toStr = String(lastDay).padStart(2, '0') + '/' + String(range.moisFin + 1).padStart(2, '0') + '/' + range.anneeFin;
+            document.getElementById('ppDateFrom').value = fromStr;
+            document.getElementById('ppDateTo').value = toStr;
+            // Sync compare state
+            document.getElementById('ppCompareCheckbox').checked = ppCompareActive;
+            document.getElementById('ppCompareSection').style.display = ppCompareActive ? 'block' : 'none';
+            ppSyncCompareDateInputs();
+        }
+
+        // Sync compare date inputs
+        function ppSyncCompareDateInputs() {
+            document.getElementById('ppDateFromB').value = '01/' + String(ppBStartMonth + 1).padStart(2, '0') + '/' + ppBStartYear;
+            var lastDayB = new Date(parseInt(ppBEndYear), ppBEndMonth + 1, 0).getDate();
+            document.getElementById('ppDateToB').value = String(lastDayB).padStart(2, '0') + '/' + String(ppBEndMonth + 1).padStart(2, '0') + '/' + ppBEndYear;
+        }
+
+        // Toggle comparaison
+        function ppToggleCompare() {
+            var cb = document.getElementById('ppCompareCheckbox');
+            var section = document.getElementById('ppCompareSection');
+            var active = cb.checked;
+            section.style.display = active ? 'block' : 'none';
+            if (active) {
+                ppSuggestCompareRange();
+                ppSyncCompareDateInputs();
+            }
+        }
+
+        // Suggestion intelligente : même durée, période précédente
+        function ppSuggestCompareRange() {
+            var range = dashParseRange('dashPeriodeDebut', 'dashPeriodeFin');
+            var startVal = parseInt(range.anneeDebut) * 12 + range.moisDebut;
+            var endVal = parseInt(range.anneeFin) * 12 + range.moisFin;
+            var duration = endVal - startVal;
+            var bEndVal = startVal - 1;
+            var bStartVal = bEndVal - duration;
+            if (bStartVal < 2023 * 12) bStartVal = 2023 * 12;
+            if (bEndVal < 2023 * 12) bEndVal = 2023 * 12;
+            ppBStartYear = String(Math.floor(bStartVal / 12));
+            ppBStartMonth = bStartVal % 12;
+            ppBEndYear = String(Math.floor(bEndVal / 12));
+            ppBEndMonth = bEndVal % 12;
+        }
+
+        // Parser une date "DD/MM/AAAA" → {mois: 0-11, annee: "2025"}
+        function ppParseDateInput(val) {
+            var parts = val.split('/');
+            if (parts.length === 3) {
+                // DD/MM/YYYY format
+                var m = parseInt(parts[1], 10);
+                var y = parts[2];
+                if (isNaN(m) || m < 1 || m > 12 || y.length !== 4) return null;
+                if (!bdeseParAnnee[y]) return null;
+                return { mois: m - 1, annee: y };
+            } else if (parts.length === 2) {
+                // Fallback MM/YYYY format
+                var m = parseInt(parts[0], 10);
+                var y = parts[1];
+                if (isNaN(m) || m < 1 || m > 12 || y.length !== 4) return null;
+                if (!bdeseParAnnee[y]) return null;
+                return { mois: m - 1, annee: y };
+            }
+            return null;
+        }
+
+        // Appliquer la période
+        function ppApply() {
+            var from = ppParseDateInput(document.getElementById('ppDateFrom').value);
+            var to = ppParseDateInput(document.getElementById('ppDateTo').value);
+
+            if (!from || !to) {
+                // Valeurs invalides — ne rien faire
+                return;
+            }
+
+            // Mettre à jour les selects cachés
+            document.getElementById('dashPeriodeDebut').value = from.annee + '-' + from.mois;
+            document.getElementById('dashPeriodeFin').value = to.annee + '-' + to.mois;
+
+            // Gérer comparaison
+            var cb = document.getElementById('ppCompareCheckbox');
+            ppCompareActive = cb && cb.checked;
+
+            if (ppCompareActive) {
+                var fromB = ppParseDateInput(document.getElementById('ppDateFromB').value);
+                var toB = ppParseDateInput(document.getElementById('ppDateToB').value);
+                if (fromB && toB) {
+                    // Auto-swap si inversé
+                    var sv = parseInt(fromB.annee) * 12 + fromB.mois;
+                    var ev = parseInt(toB.annee) * 12 + toB.mois;
+                    if (ev < sv) {
+                        var tmpB = fromB; fromB = toB; toB = tmpB;
+                    }
+                    ppBStartYear = fromB.annee; ppBStartMonth = fromB.mois;
+                    ppBEndYear = toB.annee; ppBEndMonth = toB.mois;
+                } else {
+                    ppCompareActive = false;
+                }
+            }
+
+            // Valider et rafraîchir
+            closeAllPopovers();
+            dashOnPeriodChange();
+        }
+
+        // Annuler
+        function ppCancel() {
+            closeAllPopovers();
+        }
+
+        // Met à jour le texte affiché sur le bouton période
+        function updatePeriodLabel() {
+            var range = dashParseRange('dashPeriodeDebut', 'dashPeriodeFin');
+            var label = dashRangeLabel(range);
+            if (ppCompareActive) {
+                var rangeB = { anneeDebut: ppBStartYear, moisDebut: ppBStartMonth, anneeFin: ppBEndYear, moisFin: ppBEndMonth };
+                label += '  vs  ' + dashRangeLabel(rangeB);
+            }
+            document.getElementById('periodLabelA').textContent = label;
+        }
+
+        // Label de plage : "Jan 25 - Déc 25" ou "Oct 25" si mois unique
+        function dashRangeLabel(range) {
+            if (isRangeSingleMonth(range)) {
+                return bdese2025.moisLabels[range.moisDebut] + ' ' + range.anneeDebut;
+            }
+            return bdese2025.moisLabelsShort[range.moisDebut] + ' ' + range.anneeDebut.slice(-2) +
+                   ' — ' +
+                   bdese2025.moisLabelsShort[range.moisFin] + ' ' + range.anneeFin.slice(-2);
+        }
+
+        // Mise à jour du hero banner avec les données agrégées de la plage
+        function dashUpdateHeroBanner(range) {
+            var coutGlobal = getRangeVal('coutGlobalMensuel', range);
+            var caht = getRangeVal('cahtMensuel', range);
+            var provCP = getRangeVal('provisionCPMensuelle', range);
+            var fillon = getRangeVal('allegementFillonMensuel', range);
+            var perteFillon = getRangeVal('perteFillonMensuel', range);
+            var nbMois = rangeMonthCount(range);
+
+            if (coutGlobal !== null) {
+                document.getElementById('heroKpiCoutGlobal').textContent = formatEuro(coutGlobal);
+            }
+            if (provCP !== null) {
+                document.getElementById('heroKpiProvCP').textContent = 'dont prov. CP : ' + formatEuro(provCP);
+            }
+            if (caht !== null) {
+                document.getElementById('heroKpiCaht').textContent = formatEuro(caht);
+                if (coutGlobal !== null) {
+                    var margeBrute = caht - coutGlobal;
+                    document.getElementById('heroKpiMargeBrute').textContent = 'Marge brute MO : ' + formatEuro(margeBrute);
+                }
+            }
+            if (coutGlobal !== null && caht !== null && caht > 0) {
+                var ratio = (coutGlobal / caht * 100);
+                var ratioStr = ratio.toFixed(2).replace('.', ',') + ' %';
+                var badge = document.getElementById('dashHcrBadge');
+                if (ratio >= 28 && ratio <= 30) {
+                    badge.style.background = '#28a745';
+                    badge.textContent = 'Cible ✓';
+                } else if (ratio > 30) {
+                    badge.style.background = '#dc3545';
+                    badge.textContent = 'Attention ✗';
+                } else {
+                    badge.style.background = '#fd7e14';
+                    badge.textContent = 'Sous cible';
+                }
+                document.getElementById('heroKpiRatioHcr').innerHTML = ratioStr +
+                    ' <span id="dashHcrBadge" style="font-size: 0.75rem; padding: 3px 10px; border-radius: 12px; margin-left: 0.5rem; font-weight: 600; background: ' + badge.style.background + ';">' + badge.textContent + '</span>';
+            }
+            if (fillon !== null) {
+                document.getElementById('heroKpiFillon').textContent = formatEuro(fillon);
+                if (perteFillon !== null && coutGlobal !== null) {
+                    var coutNet = coutGlobal - fillon;
+                    document.getElementById('heroKpiFillonDetail').innerHTML =
+                        'Perte HS : <span style="color: #ff6b6b;">-' + formatEuro(perteFillon) + '</span> | Coût net : ' + formatEuro(coutNet);
+                }
+            }
+
+            // Titre
+            var periodeLabel = dashRangeLabel(range);
+            document.getElementById('heroTitle').textContent = '💰 Indicateurs clés Main-d\'Œuvre ' + periodeLabel;
+
+            // Sous-titre page
+            document.querySelector('.page-header p').textContent = 'Données BDESE • ' + periodeLabel + ' (' + nbMois + ' mois)';
+        }
+
+        var dashIndicateurs = [
+            { label: 'Heures payées',              key: 'heuresPayeesMensuelles',       format: function(v) { return formatNumber(v) + ' h'; },                             invertedLogic: false },
+            { label: 'Heures réelles',             key: 'heuresReellesMensuelles',      format: function(v) { return formatNumber(v) + ' h'; },                             invertedLogic: false },
+            { label: 'Heures pointées',            key: 'heuresPointeesMensuelles',     format: function(v) { return formatNumber(v) + ' h'; },                             invertedLogic: false },
+            { label: 'H. complémentaires (h)',     key: 'heuresCompMensuelles',         format: function(v) { return formatNumber(v) + ' h'; },                             invertedLogic: true },
+            { label: 'H. complémentaires (€)',     key: 'montantCompMensuels',          format: function(v) { return formatEuro(v); },                                      invertedLogic: true },
+            { label: 'H. supplémentaires (h)',     key: 'heuresSuppMensuelles',         format: function(v) { return formatNumber(v) + ' h'; },                             invertedLogic: true },
+            { label: 'H. supplémentaires (€)',     key: 'montantSuppMensuels',          format: function(v) { return formatEuro(v); },                                      invertedLogic: true },
+            { label: 'Coût Global (€)',            key: 'coutGlobalMensuel',            format: function(v) { return formatEuro(v); },                                      invertedLogic: true },
+            { label: 'Allègement Fillon (€)',      key: 'allegementFillonMensuel',      format: function(v) { return formatEuro(v); },                                      invertedLogic: false },
+            { label: 'Perte Fillon HS (€)',        key: 'perteFillonMensuel',           format: function(v) { return formatEuro(v); },                                      invertedLogic: true },
+            { label: 'Taux hor. / payées (€/h)',   key: 'tauxHorairePayeesMensuel',     format: function(v) { return v.toFixed(2).replace('.', ',') + ' €/h'; },            invertedLogic: true,  variationSuffix: ' €/h' },
+            { label: 'Taux hor. / réelles (€/h)',  key: 'tauxHoraireReellesMensuel',    format: function(v) { return v.toFixed(2).replace('.', ',') + ' €/h'; },            invertedLogic: true,  variationSuffix: ' €/h' },
+            { label: 'Taux hor. / pointées (€/h)', key: 'tauxHorairePointeesMensuel',   format: function(v) { return v.toFixed(2).replace('.', ',') + ' €/h'; },            invertedLogic: true,  variationSuffix: ' €/h' },
+            { label: 'Effectif',                   key: 'effectifsMensuels',            format: function(v) { return v.toString(); },                                       invertedLogic: false },
+            { label: 'Taux absentéisme',           key: 'tauxAbsenteismeMensuel',       format: function(v) { return v.toFixed(2).replace('.', ',') + ' %'; },              invertedLogic: true,  variationSuffix: ' pts' },
+            { label: 'Jours d\'absence',           key: 'joursAbsenceMensuels',         format: function(v) { return v.toFixed(1).replace('.', ',') + ' j'; },              invertedLogic: true }
+        ];
+
+        // --- Helpers (compatible ranges) ---
+        function dashGetVal(key, range) { return getRangeVal(key, range); }
+
+        function dashOnPeriodChange() {
+            dashValidateRange('dashPeriodeDebut', 'dashPeriodeFin');
+            var rangeA = dashParseRange('dashPeriodeDebut', 'dashPeriodeFin');
+            dashUpdateHeroBanner(rangeA);
+            updatePeriodLabel();
+            dashUpdateWidgets();
+        }
+
+        // ===== MISE À JOUR DES WIDGETS =====
+        function dashUpdateWidgets() {
+            var rangeA = dashParseRange('dashPeriodeDebut', 'dashPeriodeFin');
+            var monthsA = enumerateMonths(rangeA.anneeDebut, rangeA.moisDebut, rangeA.anneeFin, rangeA.moisFin);
+            var labelsA = monthsA.map(function(m) { return moisCourts[m.mois] + ' ' + m.annee.slice(-2); });
+
+            // --- Widget 3 : Heures & Coûts ---
+            var hPayeesA = getRangeVal('heuresPayeesMensuelles', rangeA);
+            var hReellesA = getRangeVal('heuresReellesMensuelles', rangeA);
+            var hPointeesA = getRangeVal('heuresPointeesMensuelles', rangeA);
+            document.getElementById('wHeuresPayees').textContent = formatNumber(hPayeesA) + 'h';
+            document.getElementById('wHeuresReelles').textContent = formatNumber(hReellesA) + 'h';
+            document.getElementById('wHeuresPointees').textContent = formatNumber(hPointeesA) + 'h';
+
+            if (chartHeures) chartHeures.destroy();
+            chartHeures = new Chart(document.getElementById('heuresChart'), {
+                type: 'bar',
+                data: {
+                    labels: labelsA,
+                    datasets: [
+                        { label: 'Payées', data: monthsA.map(function(m) { return getMonthValue('heuresPayeesMensuelles', m.annee, m.mois); }), backgroundColor: '#4e9bf9', borderRadius: 3 },
+                        { label: 'Réelles', data: monthsA.map(function(m) { return getMonthValue('heuresReellesMensuelles', m.annee, m.mois); }), backgroundColor: '#28a745', borderRadius: 3 },
+                        { label: 'Pointées', data: monthsA.map(function(m) { return getMonthValue('heuresPointeesMensuelles', m.annee, m.mois); }), backgroundColor: '#fd7e14', borderRadius: 3 }
+                    ]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { position: 'top', labels: { font: { size: 10 }, boxWidth: 10 } }, tooltip: { callbacks: { label: function(ctx) { return ctx.dataset.label + ' : ' + formatNumber(ctx.raw) + ' h'; } } } },
+                    scales: { y: { beginAtZero: false, grid: { color: '#f0f0f0' }, ticks: { callback: function(v) { return (v/1000).toFixed(1) + 'k'; }, font: { size: 9 } } }, x: { grid: { display: false }, ticks: { font: { size: 9 } } } }
+                }
+            });
+
+            // --- Widget 4 : Mouvements ---
+            var embauchesA = getRangeVal('embaucheMensuelles', rangeA);
+            var departsA = getRangeVal('departsMensuels', rangeA);
+            var effectifA = getRangeVal('effectifsMensuels', rangeA);
+            var turnoverA = effectifA > 0 ? ((departsA / effectifA) * 100) : 0;
+            document.getElementById('wMvEmbauches').textContent = (embauchesA !== null ? Math.round(embauchesA) : '—');
+            document.getElementById('wMvDeparts').textContent = (departsA !== null ? Math.round(departsA) : '—');
+            document.getElementById('wMvTurnover').textContent = turnoverA.toFixed(1).replace('.', ',') + '%';
+
+            if (chartMouvements) chartMouvements.destroy();
+            var effectifsDataA = monthsA.map(function(m) { return getMonthValue('effectifsMensuels', m.annee, m.mois); });
+            var avgEff = effectifsDataA.reduce(function(a, b) { return a + b; }, 0) / effectifsDataA.length;
+            chartMouvements = new Chart(document.getElementById('mouvementsChart'), {
+                type: 'line',
+                data: {
+                    labels: labelsA,
+                    datasets: [{
+                        label: 'Effectif', data: effectifsDataA, borderColor: '#4e9bf9', backgroundColor: 'rgba(78, 155, 249, 0.1)', fill: true, tension: 0.3, pointRadius: 4, pointBackgroundColor: '#4e9bf9'
+                    }, {
+                        label: 'Moyenne (' + avgEff.toFixed(1) + ')', data: Array(effectifsDataA.length).fill(avgEff), borderColor: '#dc3545', borderDash: [5, 5], borderWidth: 1.5, pointRadius: 0, fill: false
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top', labels: { font: { size: 11 } } } }, scales: { y: { grid: { color: '#f0f0f0' } }, x: { grid: { display: false } } } }
+            });
+
+            // --- Widget 5 : Absences ---
+            var joursAbsA = getRangeVal('joursAbsenceMensuels', rangeA);
+            var tauxAbsA = getRangeVal('tauxAbsenteismeMensuel', rangeA);
+            document.getElementById('wAbsJours').textContent = (joursAbsA !== null ? formatNumber(Math.round(joursAbsA)) + 'j' : '—');
+            document.getElementById('wAbsTaux').textContent = (tauxAbsA !== null ? tauxAbsA.toFixed(1).replace('.', ',') + '%' : '—');
+
+            if (chartAbsences) chartAbsences.destroy();
+            var tauxData = monthsA.map(function(m) { return getMonthValue('tauxAbsenteismeMensuel', m.annee, m.mois); });
+            var avgTaux = tauxData.reduce(function(a, b) { return a + b; }, 0) / tauxData.length;
+            chartAbsences = new Chart(document.getElementById('absencesChart'), {
+                type: 'bar',
+                data: {
+                    labels: labelsA,
+                    datasets: [{
+                        type: 'bar', label: 'Taux absentéisme (%)', data: tauxData,
+                        backgroundColor: function(context) { var v = context.dataset.data[context.dataIndex]; if (v > 10) return '#dc3545'; if (v > 8) return '#fd7e14'; return '#28a745'; },
+                        borderRadius: 4
+                    }, {
+                        type: 'line', label: 'Moyenne (' + avgTaux.toFixed(1) + '%)', data: Array(tauxData.length).fill(avgTaux),
+                        borderColor: '#1a3351', borderDash: [5, 5], borderWidth: 1.5, pointRadius: 0, fill: false
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top', labels: { font: { size: 10 } } }, tooltip: { callbacks: { label: function(ctx) { return ctx.dataset.label + ': ' + ctx.parsed.y + '%'; } } } }, scales: { y: { beginAtZero: true, max: 14, grid: { color: '#f0f0f0' }, ticks: { callback: function(v) { return v + '%'; } } }, x: { grid: { display: false } } } }
+            });
+
+            // --- Widget 6 : Productivité ---
+            var coutGlobalA = getRangeVal('coutGlobalMensuel', rangeA);
+            var cahtA = getRangeVal('cahtMensuel', rangeA);
+            var ratioA = (cahtA > 0) ? (coutGlobalA / cahtA * 100) : 0;
+            var cahtHPayeesA = (hPayeesA > 0) ? (cahtA / hPayeesA) : 0;
+            var margeA = cahtA - coutGlobalA;
+            document.getElementById('wProdRatio').textContent = ratioA.toFixed(2).replace('.', ',') + '%';
+            document.getElementById('wProdRatio').style.color = (ratioA >= 28 && ratioA <= 30) ? '#28a745' : (ratioA > 30 ? '#dc3545' : '#fd7e14');
+            document.getElementById('wProdCahtH').textContent = cahtHPayeesA.toFixed(2).replace('.', ',') + '€';
+            document.getElementById('wProdMarge').textContent = (margeA >= 1000000 ? (margeA / 1000000).toFixed(2).replace('.', ',') + 'M€' : formatEuro(margeA));
+
+            if (chartProductivite) chartProductivite.destroy();
+            chartProductivite = new Chart(document.getElementById('productiviteChart'), {
+                type: 'bar',
+                data: {
+                    labels: labelsA,
+                    datasets: [
+                        { label: 'CA HT (k€)', data: monthsA.map(function(m) { return getMonthValue('cahtMensuel', m.annee, m.mois) / 1000; }), backgroundColor: 'rgba(40, 167, 69, 0.7)', borderRadius: 3 },
+                        { label: 'Coût MO (k€)', data: monthsA.map(function(m) { return getMonthValue('coutGlobalMensuel', m.annee, m.mois) / 1000; }), backgroundColor: 'rgba(220, 53, 69, 0.7)', borderRadius: 3 }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top', labels: { font: { size: 10 }, boxWidth: 10 } }, tooltip: { callbacks: { label: function(ctx) { return ctx.dataset.label + ' : ' + ctx.raw.toFixed(0) + ' k€'; } } } }, scales: { y: { beginAtZero: true, grid: { color: '#f0f0f0' }, ticks: { callback: function(v) { return v + 'k€'; }, font: { size: 9 } } }, x: { grid: { display: false }, ticks: { font: { size: 9 } } } } }
+            });
+
+        }
+
+        // ===== INITIALISATION PAR DÉFAUT =====
+        (function() {
+            dashFillPeriodSelects();
+            updatePeriodLabel();
+            var rangeInitiale = dashParseRange('dashPeriodeDebut', 'dashPeriodeFin');
+            dashUpdateHeroBanner(rangeInitiale);
+            dashUpdateWidgets();
+        })();
+    </script>
+</body>
+</html>

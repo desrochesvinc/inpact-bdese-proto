@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des salariés | INPACT Plus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="Menu principal">
+            <div class="sidebar-user">
+                <div class="user-avatar" aria-hidden="true">👤</div>
+                <div class="user-info">
+                    <div class="user-name">Paul Laurent</div>
+                    <div class="user-id">ID:150001</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav" aria-label="Navigation principale">
+                <a href="index.html">
+                    <span class="icon" aria-hidden="true">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="salaries.html" class="active" aria-current="page">
+                    <span class="icon" aria-hidden="true">👥</span>
+                    <span>Effectif</span>
+                </a>
+                <a href="qualifications.html">
+                    <span class="icon" aria-hidden="true">🏷️</span>
+                    <span>Qualifications</span>
+                </a>
+                <a href="heures-couts.html">
+                    <span class="icon" aria-hidden="true">⏱️</span>
+                    <span>Heures & Coûts</span>
+                </a>
+                <a href="mouvements.html">
+                    <span class="icon" aria-hidden="true">🔄</span>
+                    <span>Mouvements</span>
+                </a>
+                <a href="absences.html">
+                    <span class="icon" aria-hidden="true">📅</span>
+                    <span>Absences</span>
+                </a>
+                <a href="productivite.html">
+                    <span class="icon" aria-hidden="true">⚡</span>
+                    <span>Productivité</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="logo">INPACT</div>
+                <div class="header-center">
+                    <select aria-label="Sélection de l'entreprise">
+                        <option>SARL Tech Solutions</option>
+                    </select>
+                </div>
+                <div class="header-right">
+                    <button type="button" class="header-icon" aria-label="Notifications">🔔</button>
+                    <button type="button" class="header-icon" aria-label="Paramètres">⚙️</button>
+                    <button type="button" class="header-icon" aria-label="Mode sombre">🌙</button>
+                </div>
+            </header>
+
+            <!-- Filtres globaux -->
+            <section class="filters">
+                <div class="filters-content">
+                    <div class="filter-group">
+                        <label for="etablissementFilter">Établissement</label>
+                        <select id="etablissementFilter">
+                            <option value="all" selected>3 Sélectionnés</option>
+                        </select>
+                    </div>
+                    <div id="periodPickerContainer"></div>
+                </div>
+            </section>
+
+            <!-- Container principal -->
+            <main class="container">
+                <!-- Breadcrumb -->
+                <div style="margin-bottom: 1.5rem; color: var(--text-muted); font-size: 0.9rem;">
+                    <a href="index.html" style="color: var(--primary); text-decoration: none;">Tableau de bord</a>
+                    <span style="margin: 0 0.5rem;">›</span>
+                    <a href="salaries.html" style="color: var(--primary); text-decoration: none;">Effectif</a>
+                    <span style="margin: 0 0.5rem;">›</span>
+                    <span>Liste des salariés</span>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <a href="salaries.html" style="color: var(--primary); text-decoration: none; font-weight: 500;">← Retour au dashboard salarié</a>
+                </div>
+
+                <div class="page-header">
+                    <h1>📋 Liste complète des salariés</h1>
+                    <p>Données BDESE • Année 2025 • 51 salariés</p>
+                </div>
+
+                <!-- Instructions -->
+                <div style="padding: 1rem 1.5rem; background: #e3f2fd; border-left: 4px solid var(--primary); border-radius: 6px; margin-bottom: 2rem;">
+                    <p style="margin: 0; color: #1565c0; font-size: 0.95rem;">
+                        <strong>💡 Instructions :</strong> Cliquez sur un salarié pour accéder à sa fiche individuelle détaillée. Utilisez la barre de recherche pour filtrer par nom, qualification ou établissement.
+                    </p>
+                </div>
+
+                <!-- Barre de recherche -->
+                <div style="margin-bottom: 2rem;">
+                    <input type="text" id="searchInput" placeholder="🔍 Rechercher un salarié (nom, qualification, établissement...)" style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 6px; font-size: 1rem;">
+                </div>
+
+                <!-- Tableau -->
+                <div class="widget">
+                    <div class="widget-header">
+                        <h2>Registre des salariés</h2>
+                        <button class="btn btn-secondary btn-icon" onclick="exportToExcel('salaries-detail')">📊 Export Excel</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Matricule</th>
+                                    <th>Nom Prénom</th>
+                                    <th>Sexe</th>
+                                    <th class="number">Âge</th>
+                                    <th class="number">Ancienneté</th>
+                                    <th>CSP</th>
+                                    <th>Qualification</th>
+                                    <th>Contrat</th>
+                                    <th>Temps</th>
+                                    <th>Établissement</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11372&nom=TEHEI+Hamide'">
+                                    <td>11372</td>
+                                    <td><strong>TEHEI Hamide</strong></td>
+                                    <td>H</td>
+                                    <td class="number">58</td>
+                                    <td class="number">26 ans</td>
+                                    <td>Ouvrier</td>
+                                    <td>Chef d'équipe</td>
+                                    <td><span style="background: #28a745; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">CDI</span></td>
+                                    <td>Plein</td>
+                                    <td>Restaurant A</td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11373&nom=DELAHOUSSE+Nicolas'">
+                                    <td>11373</td>
+                                    <td><strong>DELAHOUSSE Nicolas</strong></td>
+                                    <td>H</td>
+                                    <td class="number">52</td>
+                                    <td class="number">22 ans</td>
+                                    <td>Cadre</td>
+                                    <td>Chef cuisine</td>
+                                    <td><span style="background: #28a745; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">CDI</span></td>
+                                    <td>Plein</td>
+                                    <td>Restaurant A</td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11374&nom=HAMMADA+Moussa'">
+                                    <td>11374</td>
+                                    <td><strong>HAMMADA Moussa</strong></td>
+                                    <td>H</td>
+                                    <td class="number">61</td>
+                                    <td class="number">28 ans</td>
+                                    <td>Ouvrier</td>
+                                    <td>Équipier polyvalent</td>
+                                    <td><span style="background: #28a745; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">CDI</span></td>
+                                    <td>Plein</td>
+                                    <td>Restaurant A</td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11375&nom=MARTIN+Sophie'">
+                                    <td>11375</td>
+                                    <td><strong>MARTIN Sophie</strong></td>
+                                    <td>F</td>
+                                    <td class="number">34</td>
+                                    <td class="number">6 ans</td>
+                                    <td>Prof. interm.</td>
+                                    <td>Swing</td>
+                                    <td><span style="background: #28a745; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">CDI</span></td>
+                                    <td>Plein</td>
+                                    <td>Restaurant B</td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11376&nom=DURAND+Lucas'">
+                                    <td>11376</td>
+                                    <td><strong>DURAND Lucas</strong></td>
+                                    <td>H</td>
+                                    <td class="number">27</td>
+                                    <td class="number">3 ans</td>
+                                    <td>Ouvrier</td>
+                                    <td>Équipier polyvalent</td>
+                                    <td><span style="background: #28a745; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">CDI</span></td>
+                                    <td>Plein</td>
+                                    <td>Restaurant B</td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11377&nom=BERNARD+Claire'">
+                                    <td>11377</td>
+                                    <td><strong>BERNARD Claire</strong></td>
+                                    <td>F</td>
+                                    <td class="number">29</td>
+                                    <td class="number">4 ans</td>
+                                    <td>Ouvrier</td>
+                                    <td>Équipière polyvalente</td>
+                                    <td><span style="background: #28a745; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">CDI</span></td>
+                                    <td>Partiel</td>
+                                    <td>Restaurant B</td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11378&nom=PETIT+Thomas'">
+                                    <td>11378</td>
+                                    <td><strong>PETIT Thomas</strong></td>
+                                    <td>H</td>
+                                    <td class="number">56</td>
+                                    <td class="number">24 ans</td>
+                                    <td>Ouvrier</td>
+                                    <td>Équipier polyvalent</td>
+                                    <td><span style="background: #28a745; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">CDI</span></td>
+                                    <td>Plein</td>
+                                    <td>Restaurant B</td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11379&nom=GARCIA+Maria'">
+                                    <td>11379</td>
+                                    <td><strong>GARCIA Maria</strong></td>
+                                    <td>F</td>
+                                    <td class="number">45</td>
+                                    <td class="number">18 ans</td>
+                                    <td>Ouvrier</td>
+                                    <td>Équipière polyvalente</td>
+                                    <td><span style="background: #28a745; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">CDI</span></td>
+                                    <td>Partiel</td>
+                                    <td>Restaurant A</td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11380&nom=LOPEZ+Juan'">
+                                    <td>11380</td>
+                                    <td><strong>LOPEZ Juan</strong></td>
+                                    <td>H</td>
+                                    <td class="number">57</td>
+                                    <td class="number">21 ans</td>
+                                    <td>Ouvrier</td>
+                                    <td>Équipier polyvalent</td>
+                                    <td><span style="background: #28a745; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">CDI</span></td>
+                                    <td>Plein</td>
+                                    <td>Restaurant B</td>
+                                </tr>
+                                <tr class="clickable" onclick="window.location.href='synthese-salarie.html?id=11498&nom=DUPONT+Marie'">
+                                    <td>11498</td>
+                                    <td><strong>DUPONT Marie</strong></td>
+                                    <td>F</td>
+                                    <td class="number">23</td>
+                                    <td class="number">< 1 an</td>
+                                    <td>Employé</td>
+                                    <td>Employée polyvalente</td>
+                                    <td><span style="background: #fd7e14; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">CDD</span></td>
+                                    <td>Plein</td>
+                                    <td>Restaurant C</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button class="btn btn-secondary" onclick="exportToExcel('salaries-complet')">
+                        📥 Export liste complète (Excel)
+                    </button>
+                    <button class="btn btn-secondary" onclick="window.print()">
+                        🖨️ Imprimer
+                    </button>
+                </div>
+            </main>
+
+            <script src="script.js"></script>
+            <script src="period-picker.js"></script>
+            <script>
+                PeriodPicker.init('periodPickerContainer', function(range) {
+                    // Données statiques pour le prototype — le picker est visuel uniquement
+                });
+            </script>
+            <script>
+                // Recherche en temps réel
+                document.getElementById('searchInput').addEventListener('input', function(e) {
+                    const query = e.target.value.toLowerCase();
+                    const rows = document.querySelectorAll('tbody tr');
+                    rows.forEach(row => {
+                        const text = row.textContent.toLowerCase();
+                        row.style.display = text.includes(query) ? '' : 'none';
+                    });
+                });
+            </script>
+        </div>
+    </div>
+</body>
+</html>
